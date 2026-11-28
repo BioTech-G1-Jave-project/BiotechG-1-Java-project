@@ -1,7 +1,9 @@
-package letsdo;
-import java.util.ArrayList;// because it allows us to store different types of users like student, faculty,lab technician
 
-// 
+
+
+
+
+import java.util.ArrayList;
 public class UserManager {
 	private ArrayList<User> users = new ArrayList<>(); // used for creating an empty list
 
@@ -56,7 +58,7 @@ public class UserManager {
 		}
 		return null;
 	}
-    // 
+    // This will search the user by Role
     public void searchByRole(String role) {
         boolean found = false;
         for (User user : users) {
