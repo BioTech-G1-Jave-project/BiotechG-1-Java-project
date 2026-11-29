@@ -1,68 +1,76 @@
-
-
-
-
-
 import java.util.ArrayList;
+
 public class UserManager {
-	private ArrayList<User> users = new ArrayList<>(); // used for creating an empty list
+    private final ArrayList<User> users = new ArrayList<>();
 
-	//  User user receives a user object as an argument.
-	public void addUser(User user) {
-		//users.add(user);// stores that object in our arrayList.
-	//	System.out.println("User added successfully!");
-		if (user == null) {
-			System.out.println("Invalid user!");
-			return;
-		}
-		if (user.getUserId()== null || user.getUserId().trim().isEmpty() ) {
-			System.out.println("User Id cannot be empty!");
-			return;
-		}
-		if(user.getFullName() == null || user.getFullName().trim().isEmpty()) {
-			System.out.println("User name cannot be empty!");
-			return;
-		}if (searchUser(user.getUserId()) != null) {
-		    System.out.println("User ID already exists!");
-		    return;
-		}
+    public boolean addUser(User user) {
+        if (user == null) {
+            System.out.println("Invalid user: record is null.");
+            return false;
+        }
+        if (isBlank(user.getUserId())) {
+            System.out.println("User ID cannot be empty.");
+            return false;
+        }
+        if (isBlank(user.getFullName())) {
+            System.out.println("User name cannot be empty.");
+            return false;
+        }
+        if (searchUser(user.getUserId()) != null) {
+            System.out.println("User ID already exists: " + user.getUserId());
+            return false;
+        }
 
-		users.add(user);// stores that object in our arrayList.
-		System.out.println("User added successfully!");
-	}
-	
-	// If there is no users and to display all users 
-	public void  viewUsers() {
-		if(users.isEmpty()) {
-			System.out.println("No users registered yet.");
-			return;
-		}
-		for(User user : users) {
-			user.printInfo();
-		}	
-	}
-	//Search user by ID
-	public User searchUser(String userid) {
-		for (User user : users) {
-			if (user.getUserId().equalsIgnoreCase(userid)) { //equalsingoreCase compares the class name with the role entered
-				return user;
-			}
-		}
-		return null;
-	}
-	public User searchByName(String name) {
-		for (User user : users) {
-			if (user.getFullName().equalsIgnoreCase(name)) {
-				return user;
-			}
-		}
-		return null;
-	}
-    // This will search the user by Role
+        users.add(user);
+        System.out.println("User added successfully: " + user.getFullName());
+        return true;
+    }
+// Display all users that is registered
+    public void viewUsers() {
+        if (users.isEmpty()) {
+            System.out.println("No users registered yet.");
+            return;
+        }
+        for (User user : users) {
+            user.printInfo();
+        }
+    }
+// Search users by Id
+    public User searchUser(String userId) {
+        if (isBlank(userId)) {
+            return null;
+        }
+        String target = userId.trim();
+        for (User user : users) {
+            if (user.getUserId() != null && user.getUserId().trim().equalsIgnoreCase(target)) {
+                return user;
+            }
+        }
+        return null;
+    }
+// Search users by name
+    public User searchByName(String name) {
+        if (isBlank(name)) {
+            return null;
+        }
+        String target = name.trim();
+        for (User user : users) {
+            if (user.getFullName() != null && user.getFullName().trim().equalsIgnoreCase(target)) {
+                return user;
+            }
+        }
+        return null;
+    }
+// Search users by their role
     public void searchByRole(String role) {
+        if (isBlank(role)) {
+            System.out.println("Role cannot be empty.");
+            return;
+        }
+        String target = role.trim();
         boolean found = false;
         for (User user : users) {
-            if (user.getClass().getSimpleName().equalsIgnoreCase(role.trim())) {
+            if (user.getClass().getSimpleName().equalsIgnoreCase(target)) {
                 user.printInfo();
                 found = true;
             }
@@ -72,12 +80,11 @@ public class UserManager {
         }
     }
 
-    // 
     public ArrayList<User> getUsers() {
         return users;
     }
 
-		
-
-	}
-
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
+    }
+}
