@@ -1,5 +1,3 @@
-package letsdo;
-
 public class BorrowRecord {
 	private User user;
 	private String equipmentId;
