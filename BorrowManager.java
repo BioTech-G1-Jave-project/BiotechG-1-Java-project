@@ -1,7 +1,4 @@
-package letsdo;
 import java.util.ArrayList;
-
-
 public class BorrowManager {
     private final ArrayList<BorrowRecord> records = new ArrayList<>();
     private final UserManager userManager;
