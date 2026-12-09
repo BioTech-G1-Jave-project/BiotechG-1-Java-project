@@ -1,0 +1,70 @@
+
+
+import java.io.*;
+import java.util.ArrayList;
+
+public class BorrowRecordManager {
+
+    private final ArrayList<BorrowRecord> records = new ArrayList<>();
+
+    public void addRecord(BorrowRecord record) {
+        if (record == null) {
+            System.out.println("Invalid borrowing record.");
+            return;
+        }
+
+        records.add(record);
+        System.out.println("Borrowing record added successfully.");
+    }
+
+    public void viewRecords() {
+        if (records.isEmpty()) {
+            System.out.println("No borrowing records found.");
+            return;
+        }
+
+        for (BorrowRecord record : records) {
+            record.printRecord();
+            System.out.println("--------------------");
+        }
+    }
+
+    public void saveRecords() {
+        try (ObjectOutputStream output =
+                new ObjectOutputStream(
+                    new FileOutputStream("borrowed_records.dat"))) {
+
+            output.writeObject(records);
+            System.out.println("Borrowing records saved successfully!");
+
+        } catch (IOException e) {
+            System.out.println("Error saving records: " + e.getMessage());
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public void loadRecords() {
+
+        File file = new File("borrowed_records.dat");
+
+        if (!file.exists()) {
+            System.out.println("No saved borrowing records found.");
+            return;
+        }
+
+        try (ObjectInputStream input =
+                new ObjectInputStream(new FileInputStream(file))) {
+
+            ArrayList<BorrowRecord> savedRecords =
+                    (ArrayList<BorrowRecord>) input.readObject();
+
+            records.clear();
+            records.addAll(savedRecords);
+
+            System.out.println("Borrowing records loaded successfully!");
+
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("Error loading records: " + e.getMessage());
+        }
+    }
+}
