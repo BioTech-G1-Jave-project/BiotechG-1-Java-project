@@ -161,6 +161,35 @@ public boolean deactivateUser(String userId) {
     return true;
 }
 
+public boolean updateUser(
+        String userId,
+        String newName,
+        String newEmail,
+        String newDepartment) {
+
+    User user = searchUser(userId);
+
+    if (user == null) {
+        System.out.println("User not found.");
+        return false;
+    }
+
+    if (newName == null || newName.trim().isEmpty()
+            || newEmail == null || newEmail.trim().isEmpty()
+            || newDepartment == null || newDepartment.trim().isEmpty()) {
+
+        System.out.println("User information cannot be empty.");
+        return false;
+    }
+
+    user.setFullName(newName);
+    user.setEmail(newEmail);
+    user.setDepartment(newDepartment);
+
+    System.out.println("User information updated successfully.");
+    return true;
+}
+
 
 }
 
