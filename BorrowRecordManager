@@ -88,7 +88,12 @@ public boolean borrowEquipment(
         System.out.println("Equipment is not available.");
         return false;
     }
-
+for (BorrowRecord existing : records) {
+    if (existing.getRecordId().equalsIgnoreCase(recordId)) {
+        System.out.println("Borrowing record ID already exists.");
+        return false;
+    }
+}
     BorrowRecord record = new BorrowRecord(
         user,
         equipment.getEquipmentId(),
