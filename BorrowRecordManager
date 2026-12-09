@@ -1,5 +1,3 @@
-
-
 import java.io.*;
 import java.util.ArrayList;
 
@@ -67,4 +65,81 @@ public class BorrowRecordManager {
             System.out.println("Error loading records: " + e.getMessage());
         }
     }
+public boolean borrowEquipment(
+        User user,
+        String equipmentId,
+        InventoryManager inventoryManager,
+        String borrowDate,
+        String recordId) {
+
+    if (user == null || !user.canBorrow()) {
+        System.out.println("User is not allowed to borrow equipment.");
+        return false;
+    }
+
+    Equipment equipment = inventoryManager.searchById(equipmentId);
+
+    if (equipment == null) {
+        System.out.println("Equipment not found.");
+        return false;
+    }
+
+    if (!equipment.getAvailable()) {
+        System.out.println("Equipment is not available.");
+        return false;
+    }
+
+    BorrowRecord record = new BorrowRecord(
+        user,
+        equipment.getEquipmentId(),
+        borrowDate,
+        recordId
+    );
+
+    records.add(record);
+
+    equipment.setAvailable(false);
+
+    saveRecords();
+
+    System.out.println("Equipment borrowed successfully!");
+    return true;
 }
+
+public boolean returnEquipment(
+        String recordId,
+        InventoryManager inventoryManager,
+        String returnDate) {
+
+    for (BorrowRecord record : records) {
+
+        if (record.getRecordId().equalsIgnoreCase(recordId)
+                && !record.isReturned()) {
+
+            Equipment equipment =
+                inventoryManager.searchById(record.getEquipmentId());
+
+            if (equipment == null) {
+                System.out.println("Equipment not found.");
+                return false;
+            }
+
+            record.markReturned(returnDate);
+            equipment.setAvailable(true);
+
+            saveRecords();
+
+            System.out.println("Equipment returned successfully!");
+            return true;
+        }
+    }
+
+    System.out.println("Active borrowing record not found.");
+    return false;
+}
+
+}
+
+
+
+
