@@ -89,3 +89,51 @@ public class UserManager {
         return value == null || value.trim().isEmpty();
     }
    
+private boolean isBlank(String value) {
+    return value == null || value.trim().isEmpty();
+}
+
+// Save users to a file
+public void saveUsers() {
+
+    try (ObjectOutputStream output =
+            new ObjectOutputStream(new FileOutputStream("users.dat"))) {
+
+        output.writeObject(users);
+
+        System.out.println("Users saved successfully!");
+
+    } catch (IOException e) {
+        System.out.println("Error saving users: " + e.getMessage());
+    }
+}
+
+// Load users from a file
+@SuppressWarnings("unchecked")
+public void loadUsers() {
+
+    File file = new File("users.dat");
+
+    if (!file.exists()) {
+        System.out.println("No saved users found.");
+        return;
+    }
+
+    try (ObjectInputStream input =
+            new ObjectInputStream(new FileInputStream(file))) {
+
+        ArrayList<User> savedUsers =
+                (ArrayList<User>) input.readObject();
+
+        users.clear();
+        users.addAll(savedUsers);
+
+        System.out.println("Users loaded successfully!");
+
+    } catch (IOException | ClassNotFoundException e) {
+        System.out.println("Error loading users: " + e.getMessage());
+    }
+}
+
+}
+
