@@ -134,6 +134,33 @@ public void loadUsers() {
         System.out.println("Error loading users: " + e.getMessage());
     }
 }
+    
+public boolean activateUser(String userId) {
+    User user = searchUser(userId);
+
+    if (user == null) {
+        System.out.println("User not found.");
+        return false;
+    }
+
+    user.setActive(true);
+    System.out.println("User activated successfully.");
+    return true;
+}
+
+public boolean deactivateUser(String userId) {
+    User user = searchUser(userId);
+
+    if (user == null) {
+        System.out.println("User not found.");
+        return false;
+    }
+
+    user.setActive(false);
+    System.out.println("User deactivated successfully.");
+    return true;
+}
+
 
 }
 
