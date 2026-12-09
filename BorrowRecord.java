@@ -1,4 +1,8 @@
-public class BorrowRecord {
+import java.io.Serializable;
+
+public class BorrowRecord implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 	private User user;
 	private String equipmentId;
 	private String borrowDate;
