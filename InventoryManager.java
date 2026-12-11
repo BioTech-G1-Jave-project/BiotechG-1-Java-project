@@ -61,17 +61,13 @@ public class InventoryManager {
         return equipmentList.size();
     }
 
-    public boolean equipmentIdExists(String id) {
-        if (id == null) {
-            return false;
-        }
-        for (int i = 0; i < equipmentList.size(); i++) {
-            if (equipmentList.get(i).getId().equalsIgnoreCase(id.trim())) {
-                return true;
-            }
-        }
+   public boolean equipmentIdExists(String id) {
+    if (id == null || id.trim().isEmpty()) {
         return false;
     }
+
+    return equipmentMap.containsKey(id.trim().toUpperCase());
+}
 
     private String checkEquipment(Equipment equipment) {
         if (equipment == null) {
