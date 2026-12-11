@@ -1,18 +1,25 @@
 import java.util.ArrayList;
-
+import java.util.HashMap;
 public class InventoryManager {
     private ArrayList<Equipment> equipmentList = new ArrayList<Equipment>();
     private ArrayList<Consumable> consumableList = new ArrayList<Consumable>();
+    private HashMap<String, Equipment> equipmentMap = new HashMap<>();
 
-    public boolean addEquipment(Equipment equipment) {
-        String error = checkEquipment(equipment);
-        if (error != null) {
-            System.out.println("  Reason: " + error);
-            return false;
-        }
-        equipmentList.add(equipment);
-        return true;
+   public void addEquipment(Equipment equipment)
+        throws InvalidEquipmentException {
+
+    if (equipment == null) {
+        throw new InvalidEquipmentException("Equipment cannot be null.");
     }
+
+    validateEquipment(equipment);
+
+    equipmentList.add(equipment);
+
+    equipmentMap.put(equipment.getEquipmentId(), equipment);
+
+    System.out.println("Equipment added successfully.");
+}
 
     public boolean addConsumable(Consumable consumable) {
         if (consumable == null) {
