@@ -3,9 +3,10 @@ import java.util.HashMap;
 public class InventoryManager {
     private ArrayList<Equipment> equipmentList = new ArrayList<Equipment>();
     private ArrayList<Consumable> consumableList = new ArrayList<Consumable>();
+    
     private HashMap<String, Equipment> equipmentMap = new HashMap<>();
 
-   public void addEquipment(Equipment equipment)
+  public void addEquipment(Equipment equipment)
         throws InvalidEquipmentException {
 
     if (equipment == null) {
@@ -16,11 +17,13 @@ public class InventoryManager {
 
     equipmentList.add(equipment);
 
-    equipmentMap.put(equipment.getEquipmentId(), equipment);
+    equipmentMap.put(
+        equipment.getEquipmentId().trim().toUpperCase(),
+        equipment
+    );
 
     System.out.println("Equipment added successfully.");
 }
-
     public boolean addConsumable(Consumable consumable) {
         if (consumable == null) {
             System.out.println("  Reason: Consumable record is missing (null).");
@@ -127,13 +130,13 @@ public class InventoryManager {
         return text == null || text.trim().length() == 0;
     }
 
-   public Equipment searchById(String id) {
+public Equipment searchById(String id) {
 
     if (id == null || id.trim().isEmpty()) {
         return null;
     }
 
-    return equipmentMap.get(id.trim());
+    return equipmentMap.get(id.trim().toUpperCase());
 }
 
     public ArrayList<Equipment> searchByName(String text) {
