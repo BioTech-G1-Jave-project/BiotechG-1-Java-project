@@ -127,19 +127,14 @@ public class InventoryManager {
         return text == null || text.trim().length() == 0;
     }
 
-    public Equipment searchById(String id) {
-        if (isBlank(id)) {
-            return null;
-        }
-        String searchText = id.trim();
-        for (int i = 0; i < equipmentList.size(); i++) {
-            Equipment equipment = equipmentList.get(i);
-            if (equipment.getId().equalsIgnoreCase(searchText)) {
-                return equipment;
-            }
-        }
+   public Equipment searchById(String id) {
+
+    if (id == null || id.trim().isEmpty()) {
         return null;
     }
+
+    return equipmentMap.get(id.trim());
+}
 
     public ArrayList<Equipment> searchByName(String text) {
         ArrayList<Equipment> results = new ArrayList<Equipment>();
