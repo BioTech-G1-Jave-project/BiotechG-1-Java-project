@@ -1,31 +1,42 @@
 import java.util.ArrayList;
 import java.io.*;
+private HashMap<String, User> userMap = new HashMap<>();
 
 public class UserManager {
     private final ArrayList<User> users = new ArrayList<>();
 
+  
     public boolean addUser(User user) {
-        if (user == null) {
-            System.out.println("Invalid user: record is null.");
-            return false;
-        }
-        if (isBlank(user.getUserId())) {
-            System.out.println("User ID cannot be empty.");
-            return false;
-        }
-        if (isBlank(user.getFullName())) {
-            System.out.println("User name cannot be empty.");
-            return false;
-        }
-        if (searchUser(user.getUserId()) != null) {
-            System.out.println("User ID already exists: " + user.getUserId());
-            return false;
-        }
-
-        users.add(user);
-        System.out.println("User added successfully: " + user.getFullName());
-        return true;
+    if (user == null) {
+        System.out.println("Invalid user: record is null.");
+        return false;
     }
+
+    if (isBlank(user.getUserId())) {
+        System.out.println("User ID cannot be empty.");
+        return false;
+    }
+
+    if (isBlank(user.getFullName())) {
+        System.out.println("User name cannot be empty.");
+        return false;
+    }
+
+    if (searchUser(user.getUserId()) != null) {
+        System.out.println("User ID already exists: " + user.getUserId());
+        return false;
+    }
+
+    users.add(user);
+//It stores the user in the HashMap after successful validation
+    userMap.put(
+        user.getUserId().trim().toUpperCase(),
+        user
+    );
+
+    System.out.println("User added successfully: " + user.getFullName());
+    return true;
+}
 // Display all users that is registered
     public void viewUsers() {
         if (users.isEmpty()) {
@@ -37,18 +48,13 @@ public class UserManager {
         }
     }
 // Search users by Id
-    public User searchUser(String userId) {
-        if (isBlank(userId)) {
-            return null;
-        }
-        String target = userId.trim();
-        for (User user : users) {
-            if (user.getUserId() != null && user.getUserId().trim().equalsIgnoreCase(target)) {
-                return user;
-            }
-        }
+  public User searchUser(String userId) {
+    if (isBlank(userId)) {
         return null;
     }
+
+    return userMap.get(userId.trim().toUpperCase());
+}
 // Search users by name
     public User searchByName(String name) {
         if (isBlank(name)) {
@@ -62,6 +68,14 @@ public class UserManager {
         }
         return null;
     }
+    // Checks if user id already exists.
+    public boolean userIdExists(String userId) {
+    if (isBlank(userId)) {
+        return false;
+    }
+
+    return userMap.containsKey(userId.trim().toUpperCase());
+}
 // Search users by their role
     public void searchByRole(String role) {
         if (isBlank(role)) {
