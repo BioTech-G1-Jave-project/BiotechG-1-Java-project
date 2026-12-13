@@ -5,25 +5,40 @@ public class Consumable extends InventoryItem {
     public Consumable(String itemId, String itemName, String category, Location location,
                       int quantity, int minimumThreshold) {
         super(itemId, itemName, category, location);
-        this.quantity = quantity;
-        this.minimumThreshold = minimumThreshold;
+       if (quantity < 0) {
+    throw new IllegalArgumentException("Quantity cannot be negative.");
+}
+
+if (minimumThreshold < 0) {
+    throw new IllegalArgumentException("Minimum threshold cannot be negative.");
+}
+
+this.quantity = quantity;
+this.minimumThreshold = minimumThreshold;
     }
 
     public int getQuantity() {
         return quantity;
     }
 
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
+  public void setQuantity(int quantity) {
+    if (quantity < 0) {
+        throw new IllegalArgumentException("Quantity cannot be negative.");
     }
 
+    this.quantity = quantity;
+}
     public int getMinimumThreshold() {
         return minimumThreshold;
     }
-
-    public void setMinimumThreshold(int minimumThreshold) {
-        this.minimumThreshold = minimumThreshold;
+// This ensures the minimum stock threshold is never negative.
+  public void setMinimumThreshold(int minimumThreshold) {
+    if (minimumThreshold < 0) {
+        throw new IllegalArgumentException("Minimum threshold cannot be negative.");
     }
+
+    this.minimumThreshold = minimumThreshold;
+}
 
     public boolean isLowStock() {
         return quantity <= minimumThreshold;
