@@ -4,7 +4,7 @@ public class Consumable extends InventoryItem {
 
     public Consumable(String itemId, String itemName, String category, Location location,
                       int quantity, int minimumThreshold) {
-        super(itemId, itemName, category, location);
+        super(itemId, itemName, category, "", location);
        if (quantity < 0) {
     throw new IllegalArgumentException("Quantity cannot be negative.");
 }
