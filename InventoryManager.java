@@ -233,19 +233,33 @@ public Equipment searchById(String id) {
 
     return results;
 }
-   public void displaySearchResults(String heading, ArrayList<Equipment> results) {
+  public void displaySearchResults(String heading, ArrayList<Equipment> results) {
     if (results == null) {
         System.out.println("Search results are unavailable.");
         return;
     }
-        System.out.println(">>> " + heading + " -> " + results.size() + " result(s)");
-        if (results.size() == 0) {
-            System.out.println("    No equipment found.");
-            System.out.println();
-            return;
-        }
-        for (int i = 0; i < results.size(); i++) {
-            results.get(i).displayInfo();
-        }
+
+    System.out.println(">>> " + heading + " -> " + results.size() + " result(s)");
+
+    if (results.size() == 0) {
+        System.out.println("    No equipment found.");
+        System.out.println();
+        return;
     }
+
+    for (int i = 0; i < results.size(); i++) {
+        results.get(i).displayInfo();
+    }
+}
+
+// Returns a copy of all equipment records
+public ArrayList<Equipment> getAllEquipment() {
+    return new ArrayList<>(equipmentList);
+}
+
+// Returns a copy of all consumable records
+public ArrayList<Consumable> getAllConsumables() {
+    return new ArrayList<>(consumableList);
+}
+
 }
