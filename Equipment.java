@@ -92,10 +92,9 @@ this.status = status;
 
     this.status = status;
 }
-    public ArrayList<MaintenanceRequirement> getMaintenanceRequirements() {
-        return maintenanceRequirements;
-    }
-
+   public ArrayList<MaintenanceRequirement> getMaintenanceRequirements() {
+    return new ArrayList<>(maintenanceRequirements);
+}
     public boolean addMaintenanceRequirement(MaintenanceRequirement requirement) {
         if (requirement == null) {
             return false;
