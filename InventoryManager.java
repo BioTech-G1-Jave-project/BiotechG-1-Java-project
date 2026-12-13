@@ -40,6 +40,19 @@ if (error != null) {
         System.out.println("Reason: Consumable ID cannot be empty.");
         return false;
     }
+       String id = consumable.getId().trim();
+
+if (id.length() != 7 || !id.toUpperCase().startsWith("CON-")) {
+    System.out.println("Reason: Consumable ID must use the format CON-001.");
+    return false;
+}
+
+for (int i = 4; i < 7; i++) {
+    if (!Character.isDigit(id.charAt(i))) {
+        System.out.println("Reason: Consumable ID must use the format CON-001.");
+        return false;
+    }
+}
         if (isBlank(consumable.getName())) {
     System.out.println("Reason: Consumable name cannot be empty.");
     return false;
@@ -157,10 +170,9 @@ if (consumable.getMinimumThreshold() < 0) {
         if (id.length() != 7) {
             return false;
         }
-        if (!id.startsWith("EQ-")) {
-            return false;
-        }
-
+      if (!id.toUpperCase().startsWith("EQ-")) {
+    return false;
+}
         for (int i = 3; i < 7; i++) {
             char c = id.charAt(i);
             if (c < '0' || c > '9') {
