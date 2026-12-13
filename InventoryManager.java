@@ -2,10 +2,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class InventoryManager {
-    private ArrayList<Equipment> equipmentList = new ArrayList<Equipment>();
-    private ArrayList<Consumable> consumableList = new ArrayList<Consumable>();
-    
-    private HashMap<String, Equipment> equipmentMap = new HashMap<>();
+   private final ArrayList<Equipment> equipmentList = new ArrayList<>();
+   private final ArrayList<Consumable> consumableList = new ArrayList<>();
+   private final HashMap<String, Equipment> equipmentMap = new HashMap<>();
 
   public void addEquipment(Equipment equipment)
         throws InvalidEquipmentException {
@@ -29,15 +28,55 @@ if (error != null) {
 
     System.out.println("Equipment added successfully.");
 }
+    /** Rejects missing consumable records. Rejects empty IDs. Prevents duplicate IDs, even if the letter case differs. Adds the consumable only after validation.*/
+  
     public boolean addConsumable(Consumable consumable) {
-        if (consumable == null) {
-            System.out.println("  Reason: Consumable record is missing (null).");
-            return false;
-        }
-        consumableList.add(consumable);
-        return true;
+    if (consumable == null) {
+        System.out.println("Reason: Consumable record is missing (null).");
+        return false;
     }
 
+    if (isBlank(consumable.getId())) {
+        System.out.println("Reason: Consumable ID cannot be empty.");
+        return false;
+    }
+        if (isBlank(consumable.getName())) {
+    System.out.println("Reason: Consumable name cannot be empty.");
+    return false;
+}
+
+if (isBlank(consumable.getCategory())) {
+    System.out.println("Reason: Consumable category cannot be empty.");
+    return false;
+}
+if (consumable.getLocation() == null) {
+    System.out.println("Reason: Consumable location cannot be missing.");
+    return false;
+}
+
+if (!consumable.getLocation().isValid()) {
+    System.out.println("Reason: Consumable location is invalid.");
+    return false;
+}
+        if (consumable.getQuantity() < 0) {
+    System.out.println("Reason: Consumable quantity cannot be negative.");
+    return false;
+}
+
+if (consumable.getMinimumThreshold() < 0) {
+    System.out.println("Reason: Minimum threshold cannot be negative.");
+    return false;
+}
+    for (Consumable existing : consumableList) {
+    if (existing != null && existing.getId() != null &&
+            existing.getId().trim().equalsIgnoreCase(consumable.getId().trim())) {
+        System.out.println("Reason: Consumable ID already exists.");
+        return false;
+    }
+}
+    consumableList.add(consumable);
+    return true;
+}
     public void displayAllEquipment() {
         System.out.println("---------- REGISTERED EQUIPMENT (" + equipmentList.size() + ") ----------");
         if (equipmentList.size() == 0) {
@@ -142,37 +181,51 @@ public Equipment searchById(String id) {
     return equipmentMap.get(id.trim().toUpperCase());
 }
 
-    public ArrayList<Equipment> searchByName(String text) {
-        ArrayList<Equipment> results = new ArrayList<Equipment>();
-        if (isBlank(text)) {
-            return results;
-        }
-        String searchText = text.trim().toLowerCase();
-        for (int i = 0; i < equipmentList.size(); i++) {
-            Equipment equipment = equipmentList.get(i);
-            if (equipment.getName().toLowerCase().contains(searchText)) {
-                results.add(equipment);
-            }
-        }
+  public ArrayList<Equipment> searchByName(String text) {
+    ArrayList<Equipment> results = new ArrayList<>();
+
+    if (isBlank(text)) {
         return results;
     }
 
-    public ArrayList<Equipment> searchByCategory(String text) {
-        ArrayList<Equipment> results = new ArrayList<Equipment>();
-        if (isBlank(text)) {
-            return results;
+    String searchText = text.trim().toLowerCase();
+
+    for (int i = 0; i < equipmentList.size(); i++) {
+        Equipment equipment = equipmentList.get(i);
+
+        if (equipment.getName() != null &&
+                equipment.getName().toLowerCase().contains(searchText)) {
+            results.add(equipment);
         }
-        String searchText = text.trim().toLowerCase();
-        for (int i = 0; i < equipmentList.size(); i++) {
-            Equipment equipment = equipmentList.get(i);
-            if (equipment.getCategory().toLowerCase().contains(searchText)) {
-                results.add(equipment);
-            }
-        }
+    }
+
+    return results;
+}
+   public ArrayList<Equipment> searchByCategory(String text) {
+    ArrayList<Equipment> results = new ArrayList<>();
+
+    if (isBlank(text)) {
         return results;
     }
 
-    public void displaySearchResults(String heading, ArrayList<Equipment> results) {
+    String searchText = text.trim().toLowerCase();
+
+    for (int i = 0; i < equipmentList.size(); i++) {
+        Equipment equipment = equipmentList.get(i);
+
+        if (equipment.getCategory() != null &&
+                equipment.getCategory().toLowerCase().contains(searchText)) {
+            results.add(equipment);
+        }
+    }
+
+    return results;
+}
+   public void displaySearchResults(String heading, ArrayList<Equipment> results) {
+    if (results == null) {
+        System.out.println("Search results are unavailable.");
+        return;
+    }
         System.out.println(">>> " + heading + " -> " + results.size() + " result(s)");
         if (results.size() == 0) {
             System.out.println("    No equipment found.");
