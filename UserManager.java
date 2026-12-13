@@ -39,8 +39,10 @@ public class UserManager {
             return;
         }
         for (User user : users) {
-            user.printInfo();
-        }
+    if (user != null) {
+        user.printInfo();
+    }
+}
     }
 
    public User searchUser(String userId) {
@@ -67,7 +69,9 @@ public boolean userIdExists(String userId) {
         }
         String target = name.trim();
         for (User user : users) {
-            if (user.getFullName() != null && user.getFullName().trim().equalsIgnoreCase(target)) {
+           if (user != null
+        && user.getFullName() != null
+        && user.getFullName().trim().equalsIgnoreCase(target)) {
                 return user;
             }
         }
@@ -81,21 +85,21 @@ public boolean userIdExists(String userId) {
         }
         String target = role.trim();
         boolean found = false;
-        for (User user : users) {
-            if (user.getClass().getSimpleName().equalsIgnoreCase(target)) {
-                user.printInfo();
-                found = true;
-            }
-        }
+       for (User user : users) {
+    if (user != null
+            && user.getClass().getSimpleName().equalsIgnoreCase(target)) {
+        user.printInfo();
+        found = true;
+    }
+}
         if (!found) {
             System.out.println("No users found with role: " + role);
         }
     }
 
-    public ArrayList<User> getUsers() {
-        return users;
-    }
-
+  public ArrayList<User> getUsers() {
+    return new ArrayList<>(users);
+}
     private boolean isBlank(String value) {
         return value == null || value.trim().isEmpty();
     }
@@ -114,45 +118,58 @@ public boolean userIdExists(String userId) {
 
         }
     }
-    @SuppressWarnings("unchecked")
-    public void loadUsers() {
+ @SuppressWarnings("unchecked")
+public void loadUsers() {
 
-        File file = new File("users.dat");
+    File file = new File("users.dat");
 
-        if (!file.exists()) {
-            System.out.println("No saved users found.");
+    if (!file.exists()) {
+        System.out.println("No saved users found.");
+        return;
+    }
+
+    try (ObjectInputStream input =
+            new ObjectInputStream(new FileInputStream(file))) {
+
+        Object savedObject = input.readObject();
+
+        if (!(savedObject instanceof ArrayList<?>)) {
+            System.out.println("Invalid user data file.");
             return;
         }
 
-        try (ObjectInputStream input =
-                new ObjectInputStream(new FileInputStream(file))) {
+        ArrayList<?> savedList = (ArrayList<?>) savedObject;
 
-            ArrayList<User> savedUsers =
-                    (ArrayList<User>) input.readObject();
+        users.clear();
+        userMap.clear();
 
-           users.clear();
-           userMap.clear();
+        for (Object item : savedList) {
 
-for (User user : savedUsers) {
-    if (user != null && !isBlank(user.getUserId())) {
-        String key = user.getUserId().trim().toUpperCase();
+            if (item instanceof User) {
 
-        if (!userMap.containsKey(key)) {
-            users.add(user);
-            userMap.put(key, user);
+                User user = (User) item;
+
+                if (!isBlank(user.getUserId())
+                        && !isBlank(user.getFullName())) {
+
+                    String key = user.getUserId().trim().toUpperCase();
+
+                    if (!userMap.containsKey(key)) {
+                        users.add(user);
+                        userMap.put(key, user);
+                    }
+                }
+            }
         }
+
+        System.out.println("Users loaded successfully!");
+
+    } catch (IOException | ClassNotFoundException e) {
+
+        System.out.println("Error loading users: " + e.getMessage());
+
     }
 }
-
-            System.out.println("Users loaded successfully!");
-
-        } catch (IOException | ClassNotFoundException e) {
-
-            System.out.println("Error loading users: " + e.getMessage());
-
-        }
-    }
-
 public boolean activateUser(String userId) {
     User user = searchUser(userId);
 
@@ -200,12 +217,18 @@ public boolean updateUser(
         return false;
     }
 
+    try {
     user.setFullName(newName);
     user.setEmail(newEmail);
     user.setDepartment(newDepartment);
 
     System.out.println("User information updated successfully.");
     return true;
+
+} catch (IllegalArgumentException e) {
+    System.out.println("Update failed: " + e.getMessage());
+    return false;
 }
+
 
 }
