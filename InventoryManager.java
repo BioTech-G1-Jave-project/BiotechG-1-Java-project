@@ -79,10 +79,14 @@ if (error != null) {
             return "Equipment record is missing (null).";
         }
 
-        String id = equipment.getId().trim();
-        if (isBlank(id)) {
-            return "Equipment ID is empty. Please use an ID such as EQ-0001.";
-        }
+        String id = equipment.getId();
+
+   if (isBlank(id)) {
+       return "Equipment ID is empty. Please use an ID such as EQ-0001.";
+      }
+
+      id = id.trim();
+       
         if (!hasValidIdFormat(id)) {
             return "Equipment ID '" + id
                     + "' has the wrong format. Use EQ- followed by 4 digits, for example EQ-0001.";
