@@ -13,11 +13,30 @@ public class Equipment extends InventoryItem {
                      Location location, boolean availableForStudents,
                      EquipmentStatus status) {
         super(id, name, category, description, location);
-        this.manufacturer = manufacturer;
-        this.model = model;
-        this.purchaseDate = purchaseDate;
+      //This prevents equipment from being created without manufacturer information. 
+        if (manufacturer == null || manufacturer.trim().isEmpty()) {
+    throw new IllegalArgumentException("Manufacturer cannot be empty.");
+}
+
+this.manufacturer = manufacturer.trim();
+ //This ensures every equipment record has a model.    
+        if (model == null || model.trim().isEmpty()) {
+    throw new IllegalArgumentException("Equipment model cannot be empty.");
+}
+
+this.model = model.trim();
+//- If the date is null, it stores an empty string.
+// If the date contains only spaces, it stores an empty string.       
+this.purchaseDate = (purchaseDate == null || purchaseDate.trim().isEmpty())
+        ? ""
+        : purchaseDate.trim();
         this.availableForStudents = availableForStudents;
-        this.status = status;
+   //This prevents an equipment record from being created without a status.     
+        if (status == null) {
+    throw new IllegalArgumentException("Equipment status cannot be null.");
+}
+
+this.status = status;
         this.maintenanceRequirements = new ArrayList<MaintenanceRequirement>();
     }
 
@@ -25,26 +44,35 @@ public class Equipment extends InventoryItem {
         return manufacturer;
     }
 
-    public void setManufacturer(String manufacturer) {
-        this.manufacturer = manufacturer;
+   public void setManufacturer(String manufacturer) {
+    if (manufacturer == null || manufacturer.trim().isEmpty()) {
+        throw new IllegalArgumentException("Manufacturer cannot be empty.");
     }
+
+    this.manufacturer = manufacturer.trim();
+}
 
     public String getModel() {
         return model;
     }
 
-    public void setModel(String model) {
-        this.model = model;
+  public void setModel(String model) {
+    if (model == null || model.trim().isEmpty()) {
+        throw new IllegalArgumentException("Equipment model cannot be empty.");
     }
+
+    this.model = model.trim();
+}
 
     public String getPurchaseDate() {
         return purchaseDate;
     }
 
-    public void setPurchaseDate(String purchaseDate) {
-        this.purchaseDate = purchaseDate;
-    }
-
+   public void setPurchaseDate(String purchaseDate) {
+    this.purchaseDate = (purchaseDate == null || purchaseDate.trim().isEmpty())
+            ? ""
+            : purchaseDate.trim();
+}
     public boolean isAvailableForStudents() {
         return availableForStudents;
     }
@@ -56,11 +84,14 @@ public class Equipment extends InventoryItem {
     public EquipmentStatus getStatus() {
         return status;
     }
-
-    public void setStatus(EquipmentStatus status) {
-        this.status = status;
+/** This keeps the status valid whenever equipment is updated.*/
+   public void setStatus(EquipmentStatus status) {
+    if (status == null) {
+        throw new IllegalArgumentException("Equipment status cannot be null.");
     }
 
+    this.status = status;
+}
     public ArrayList<MaintenanceRequirement> getMaintenanceRequirements() {
         return maintenanceRequirements;
     }
