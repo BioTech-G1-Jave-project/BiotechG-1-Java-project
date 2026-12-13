@@ -8,11 +8,30 @@ public class MaintenanceRequirement {
     public MaintenanceRequirement(String description, int intervalDays,
                                   String lastMaintenanceDate,
                                   String nextMaintenanceDate, String notes) {
-        this.description = description;
-        this.intervalDays = intervalDays;
-        this.lastMaintenanceDate = lastMaintenanceDate;
-        this.nextMaintenanceDate = nextMaintenanceDate;
-        this.notes = notes;
+       if (description == null || description.trim().isEmpty()) {
+    throw new IllegalArgumentException("Maintenance description cannot be empty.");
+}
+
+this.description = description.trim();
+   //A maintenance interval must be at least one day. Zero and negative values are not valid.  
+        if (intervalDays < 1) {
+    throw new IllegalArgumentException("Maintenance interval must be at least 1 day.");
+}
+
+this.intervalDays = intervalDays;
+        //This ensures that every maintenance record has a last maintenance date.
+       if (lastMaintenanceDate == null || lastMaintenanceDate.trim().isEmpty()) {
+    throw new IllegalArgumentException("Last maintenance date cannot be empty.");
+}
+
+this.lastMaintenanceDate = lastMaintenanceDate.trim();
+ // To ensures that next maintenance date is provided.      
+        if (nextMaintenanceDate == null || nextMaintenanceDate.trim().isEmpty()) {
+    throw new IllegalArgumentException("Next maintenance date cannot be empty.");
+}
+
+this.nextMaintenanceDate = nextMaintenanceDate.trim();
+        this.notes = (notes == null) ? "" : notes.trim();
     }
 
     public String getDescription() {
@@ -34,42 +53,47 @@ public class MaintenanceRequirement {
     public String getNotes() {
         return notes;
     }
-
+//This ensures that the description cannot become invalid when someone updates it.
     public void setDescription(String description) {
-        this.description = description;
+    if (description == null || description.trim().isEmpty()) {
+        throw new IllegalArgumentException("Maintenance description cannot be empty.");
     }
 
-    public void setIntervalDays(int intervalDays) {
-        this.intervalDays = intervalDays;
+    this.description = description.trim();
+   }
+    //This prevents someone from setting the maintenance interval to zero or a negative number.
+  public void setIntervalDays(int intervalDays) {
+    if (intervalDays < 1) {
+        throw new IllegalArgumentException("Maintenance interval must be at least 1 day.");
     }
 
-    public void setLastMaintenanceDate(String lastMaintenanceDate) {
-        this.lastMaintenanceDate = lastMaintenanceDate;
+    this.intervalDays = intervalDays;
+   }
+   public void setLastMaintenanceDate(String lastMaintenanceDate) {
+    if (lastMaintenanceDate == null || lastMaintenanceDate.trim().isEmpty()) {
+        throw new IllegalArgumentException("Last maintenance date cannot be empty.");
     }
 
-    public void setNextMaintenanceDate(String nextMaintenanceDate) {
-        this.nextMaintenanceDate = nextMaintenanceDate;
+    this.lastMaintenanceDate = lastMaintenanceDate.trim();
+    }
+   public void setNextMaintenanceDate(String nextMaintenanceDate) {
+    if (nextMaintenanceDate == null || nextMaintenanceDate.trim().isEmpty()) {
+        throw new IllegalArgumentException("Next maintenance date cannot be empty.");
     }
 
+    this.nextMaintenanceDate = nextMaintenanceDate.trim();
+   }
+    //Notes are optional, so empty values are allowed.
     public void setNotes(String notes) {
-        this.notes = notes;
-    }
+    this.notes = (notes == null) ? "" : notes.trim();
+}
 
-    public boolean isValid() {
-        if (description == null || description.trim().length() == 0) {
-            return false;
-        }
-        if (intervalDays < 1) {
-            return false;
-        }
-        if (lastMaintenanceDate == null || lastMaintenanceDate.trim().length() == 0) {
-            return false;
-        }
-        if (nextMaintenanceDate == null || nextMaintenanceDate.trim().length() == 0) {
-            return false;
-        }
-        return true;
-    }
+  public boolean isValid() {
+    return description != null && !description.trim().isEmpty()
+            && intervalDays >= 1
+            && lastMaintenanceDate != null && !lastMaintenanceDate.trim().isEmpty()
+            && nextMaintenanceDate != null && !nextMaintenanceDate.trim().isEmpty();
+}
 
     public void displayInfo(int number) {
         System.out.println("  " + number + ". " + description);
