@@ -136,11 +136,9 @@ if (error != null) {
     }
 
 public Equipment searchById(String id) {
-
     if (id == null || id.trim().isEmpty()) {
         return null;
     }
-
     return equipmentMap.get(id.trim().toUpperCase());
 }
 
