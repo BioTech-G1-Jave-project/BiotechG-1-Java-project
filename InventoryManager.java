@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.HashMap;
+
 public class InventoryManager {
     private ArrayList<Equipment> equipmentList = new ArrayList<Equipment>();
     private ArrayList<Consumable> consumableList = new ArrayList<Consumable>();
@@ -13,13 +14,17 @@ public class InventoryManager {
         throw new InvalidEquipmentException("Equipment cannot be null.");
     }
 
-    validateEquipment(equipment);
+   String error = checkEquipment(equipment);
+
+if (error != null) {
+    throw new InvalidEquipmentException(error);
+}
 
     equipmentList.add(equipment);
 
-    equipmentMap.put(
-        equipment.getEquipmentId().trim().toUpperCase(),
-        equipment
+   equipmentMap.put(
+    equipment.getId().trim().toUpperCase(),
+    equipment
     );
 
     System.out.println("Equipment added successfully.");
@@ -74,7 +79,7 @@ public class InventoryManager {
             return "Equipment record is missing (null).";
         }
 
-        String id = equipment.getId();
+        String id = equipment.getId().trim();
         if (isBlank(id)) {
             return "Equipment ID is empty. Please use an ID such as EQ-0001.";
         }
