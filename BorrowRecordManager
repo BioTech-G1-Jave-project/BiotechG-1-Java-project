@@ -142,7 +142,10 @@ public boolean returnEquipment(
     System.out.println("Active borrowing record not found.");
     return false;
 }
-
+// Returns a copy of all borrowing records
+public ArrayList<BorrowRecord> getAllRecords() {
+    return new ArrayList<>(records);
+}
 }
 
 
