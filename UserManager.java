@@ -1,43 +1,38 @@
 import java.util.ArrayList;
 import java.io.*;
-private HashMap<String, User> userMap = new HashMap<>();
+import java.util.HashMap;
+
 
 public class UserManager {
     private final ArrayList<User> users = new ArrayList<>();
+    private final HashMap<String, User> userMap = new HashMap<>();
 
-  
     public boolean addUser(User user) {
-    if (user == null) {
-        System.out.println("Invalid user: record is null.");
-        return false;
-    }
+        if (user == null) {
+            System.out.println("Invalid user: record is null.");
+            return false;
+        }
+        if (isBlank(user.getUserId())) {
+            System.out.println("User ID cannot be empty.");
+            return false;
+        }
+        if (isBlank(user.getFullName())) {
+            System.out.println("User name cannot be empty.");
+            return false;
+        }
+        if (searchUser(user.getUserId()) != null) {
+            System.out.println("User ID already exists: " + user.getUserId());
+            return false;
+        }
 
-    if (isBlank(user.getUserId())) {
-        System.out.println("User ID cannot be empty.");
-        return false;
-    }
+       users.add(user);
 
-    if (isBlank(user.getFullName())) {
-        System.out.println("User name cannot be empty.");
-        return false;
-    }
-
-    if (searchUser(user.getUserId()) != null) {
-        System.out.println("User ID already exists: " + user.getUserId());
-        return false;
-    }
-
-    users.add(user);
-//It stores the user in the HashMap after successful validation
-    userMap.put(
-        user.getUserId().trim().toUpperCase(),
-        user
-    );
+    String key = user.getUserId().trim().toUpperCase();
+      userMap.put(key, user);
 
     System.out.println("User added successfully: " + user.getFullName());
-    return true;
-}
-// Display all users that is registered
+     return true;
+    }
     public void viewUsers() {
         if (users.isEmpty()) {
             System.out.println("No users registered yet.");
@@ -47,15 +42,25 @@ public class UserManager {
             user.printInfo();
         }
     }
-// Search users by Id
-  public User searchUser(String userId) {
+
+   public User searchUser(String userId) {
     if (isBlank(userId)) {
         return null;
     }
 
-    return userMap.get(userId.trim().toUpperCase());
+    String key = userId.trim().toUpperCase();
+
+    return userMap.get(key);
 }
-// Search users by name
+public boolean userIdExists(String userId) {
+    if (isBlank(userId)) {
+        return false;
+    }
+
+    String key = userId.trim().toUpperCase();
+
+    return userMap.containsKey(key);
+}
     public User searchByName(String name) {
         if (isBlank(name)) {
             return null;
@@ -68,15 +73,7 @@ public class UserManager {
         }
         return null;
     }
-    // Checks if user id already exists.
-    public boolean userIdExists(String userId) {
-    if (isBlank(userId)) {
-        return false;
-    }
 
-    return userMap.containsKey(userId.trim().toUpperCase());
-}
-// Search users by their role
     public void searchByRole(String role) {
         if (isBlank(role)) {
             System.out.println("Role cannot be empty.");
@@ -102,53 +99,60 @@ public class UserManager {
     private boolean isBlank(String value) {
         return value == null || value.trim().isEmpty();
     }
-   
-private boolean isBlank(String value) {
-    return value == null || value.trim().isEmpty();
-}
+    public void saveUsers() {
 
-// Save users to a file
-public void saveUsers() {
+        try (ObjectOutputStream output =
+                new ObjectOutputStream(new FileOutputStream("users.dat"))) {
 
-    try (ObjectOutputStream output =
-            new ObjectOutputStream(new FileOutputStream("users.dat"))) {
+            output.writeObject(users);
 
-        output.writeObject(users);
+            System.out.println("Users saved successfully!");
 
-        System.out.println("Users saved successfully!");
+        } catch (IOException e) {
 
-    } catch (IOException e) {
-        System.out.println("Error saving users: " + e.getMessage());
+            System.out.println("Error saving users: " + e.getMessage());
+
+        }
+    }
+    @SuppressWarnings("unchecked")
+    public void loadUsers() {
+
+        File file = new File("users.dat");
+
+        if (!file.exists()) {
+            System.out.println("No saved users found.");
+            return;
+        }
+
+        try (ObjectInputStream input =
+                new ObjectInputStream(new FileInputStream(file))) {
+
+            ArrayList<User> savedUsers =
+                    (ArrayList<User>) input.readObject();
+
+           users.clear();
+           userMap.clear();
+
+for (User user : savedUsers) {
+    if (user != null && !isBlank(user.getUserId())) {
+        String key = user.getUserId().trim().toUpperCase();
+
+        if (!userMap.containsKey(key)) {
+            users.add(user);
+            userMap.put(key, user);
+        }
     }
 }
 
-// Load users from a file
-@SuppressWarnings("unchecked")
-public void loadUsers() {
+            System.out.println("Users loaded successfully!");
 
-    File file = new File("users.dat");
+        } catch (IOException | ClassNotFoundException e) {
 
-    if (!file.exists()) {
-        System.out.println("No saved users found.");
-        return;
+            System.out.println("Error loading users: " + e.getMessage());
+
+        }
     }
 
-    try (ObjectInputStream input =
-            new ObjectInputStream(new FileInputStream(file))) {
-
-        ArrayList<User> savedUsers =
-                (ArrayList<User>) input.readObject();
-
-        users.clear();
-        users.addAll(savedUsers);
-
-        System.out.println("Users loaded successfully!");
-
-    } catch (IOException | ClassNotFoundException e) {
-        System.out.println("Error loading users: " + e.getMessage());
-    }
-}
-    
 public boolean activateUser(String userId) {
     User user = searchUser(userId);
 
@@ -204,6 +208,4 @@ public boolean updateUser(
     return true;
 }
 
-
 }
-
