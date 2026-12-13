@@ -6,11 +6,24 @@ public class Location {
     private int roomNumber;
 
     public Location(int buildingNumber, int floorNumber, int roomNumber) {
-        this.buildingNumber = buildingNumber;
-        this.floorNumber = floorNumber;
-        this.roomNumber = roomNumber;
+// Invalid locations cannot be created in the first place or it prevents from creating.
+    if (buildingNumber < 1 || buildingNumber > MAX_BUILDINGS) {
+        throw new IllegalArgumentException(
+            "Building number must be between 1 and " + MAX_BUILDINGS + ".");
     }
 
+    if (floorNumber < 1) {
+        throw new IllegalArgumentException("Floor number must be at least 1.");
+    }
+
+    if (roomNumber < 1) {
+        throw new IllegalArgumentException("Room number must be at least 1.");
+    }
+
+    this.buildingNumber = buildingNumber;
+    this.floorNumber = floorNumber;
+    this.roomNumber = roomNumber;
+}
     public int getBuildingNumber() {
         return buildingNumber;
     }
