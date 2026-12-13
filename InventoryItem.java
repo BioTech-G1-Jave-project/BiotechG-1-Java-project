@@ -7,11 +7,27 @@ public abstract class InventoryItem {
 
     public InventoryItem(String id, String name, String category,
                          String description, Location location) {
-        this.id = id;
-        this.name = name;
-        this.category = category;
-        this.description = description;
-        this.location = location;
+     if (id == null || id.trim().isEmpty()) {
+    throw new IllegalArgumentException("Inventory item ID cannot be empty.");
+}
+
+this.id = id.trim();
+     if (name == null || name.trim().isEmpty()) {
+    throw new IllegalArgumentException("Inventory item name cannot be empty.");
+}
+
+this.name = name.trim();
+     if (category == null || category.trim().isEmpty()) {
+    throw new IllegalArgumentException("Inventory item category cannot be empty.");
+}
+
+ this.category = category.trim();
+ this.description = (description == null) ? "" : description.trim();
+    if (location == null) {
+    throw new IllegalArgumentException("Inventory item location cannot be null.");
+  }
+
+  this.location = location;
     }
 
     public String getId() {
@@ -34,21 +50,32 @@ public abstract class InventoryItem {
         return location;
     }
 
-    public void setName(String name) {
-        this.name = name;
+   public void setName(String name) {
+    if (name == null || name.trim().isEmpty()) {
+        throw new IllegalArgumentException("Inventory item name cannot be empty.");
     }
 
+    this.name = name.trim();
+    }
     public void setCategory(String category) {
-        this.category = category;
+    if (category == null || category.trim().isEmpty()) {
+        throw new IllegalArgumentException("Inventory item category cannot be empty.");
     }
 
+    this.category = category.trim();
+  }
+ //It simply prevent null and store an empty string instead
     public void setDescription(String description) {
-        this.description = description;
+    this.description = (description == null) ? "" : description.trim();
     }
 
-    public void setLocation(Location location) {
-        this.location = location;
+  public void setLocation(Location location) {
+    if (location == null) {
+        throw new IllegalArgumentException("Inventory item location cannot be null.");
     }
+
+    this.location = location;
+}
 
     public abstract void displayInfo();
 
