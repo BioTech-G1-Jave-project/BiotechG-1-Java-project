@@ -39,12 +39,23 @@ public class Main {
                         EquipmentStatus.AVAILABLE),
                 "Duplicate ID (EQ-0001)");
 
-        tryToAdd(manager,
-                new Equipment("EQ-0006", "   ", "Heating",
-                        "Name is only spaces", "Memmert", "WNB 14",
-                        "2024-02-01", new Location(2, 1, 3), true,
-                        EquipmentStatus.AVAILABLE),
-                "Blank name");
+        System.out.println("Test: Blank name");
+
+try {
+    Equipment invalidEquipment = new Equipment(
+            "EQ-0006", "   ", "Heating",
+            "Name is only spaces", "Memmert", "WNB 14",
+            "2024-02-01", new Location(2, 1, 3), true,
+            EquipmentStatus.AVAILABLE);
+
+    manager.addEquipment(invalidEquipment);
+
+    System.out.println("  Result: ADDED successfully.");
+
+} catch (IllegalArgumentException | InvalidEquipmentException e) {
+    System.out.println("  Result: REJECTED.");
+    System.out.println("  Reason: " + e.getMessage());
+}
 
         tryToAdd(manager,
                 new Equipment("EQUIP-7", "Vortex Mixer", "Mixing",
@@ -53,20 +64,43 @@ public class Main {
                         EquipmentStatus.AVAILABLE),
                 "Wrong ID format");
 
-        tryToAdd(manager,
-                new Equipment("EQ-0006", "Water Bath", "Heating",
-                        "Location is missing", "Memmert", "WNB 14",
-                        "2024-02-01", null, true,
-                        EquipmentStatus.AVAILABLE),
-                "Missing location");
+       System.out.println("Test: Missing location");
 
-        tryToAdd(manager,
-                new Equipment("EQ-0006", "Water Bath", "Heating",
-                        "Building 4 does not exist", "Memmert", "WNB 14",
-                        "2024-02-01", new Location(4, 1, 3), true,
-                        EquipmentStatus.AVAILABLE),
-                "Invalid building number (4)");
+try {
+    Equipment invalidEquipment = new Equipment(
+            "EQ-0006", "Water Bath", "Heating",
+            "Location is missing", "Memmert", "WNB 14",
+            "2024-02-01", null, true,
+            EquipmentStatus.AVAILABLE);
 
+    manager.addEquipment(invalidEquipment);
+
+    System.out.println("  Result: ADDED successfully.");
+
+} catch (IllegalArgumentException | InvalidEquipmentException e) {
+    System.out.println("  Result: REJECTED.");
+    System.out.println("  Reason: " + e.getMessage());
+}
+
+      System.out.println("Test: Invalid building number (4)");
+
+try {
+    Location invalidLocation = new Location(4, 1, 3);
+
+    Equipment invalidEquipment = new Equipment(
+            "EQ-0006", "Water Bath", "Heating",
+            "Building 4 does not exist", "Memmert", "WNB 14",
+            "2024-02-01", invalidLocation, true,
+            EquipmentStatus.AVAILABLE);
+
+    manager.addEquipment(invalidEquipment);
+
+    System.out.println("  Result: ADDED successfully.");
+
+} catch (IllegalArgumentException | InvalidEquipmentException e) {
+    System.out.println("  Result: REJECTED.");
+    System.out.println("  Reason: " + e.getMessage());
+}
         tryToAdd(manager,
                 new Equipment("EQ-0006", "Water Bath", "Heating",
                         "Thermostatic water bath", "Memmert", "WNB 14",
