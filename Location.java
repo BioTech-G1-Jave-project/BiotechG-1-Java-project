@@ -1,10 +1,9 @@
 public class Location {
     public static final int MAX_BUILDINGS = 3;
 
-    private int buildingNumber;
-    private int floorNumber;
-    private int roomNumber;
-
+   private final int buildingNumber;
+   private final int floorNumber;
+   private final int roomNumber;
     public Location(int buildingNumber, int floorNumber, int roomNumber) {
 // Invalid locations cannot be created in the first place or it prevents from creating.
     if (buildingNumber < 1 || buildingNumber > MAX_BUILDINGS) {
