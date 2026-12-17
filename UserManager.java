@@ -7,23 +7,24 @@ public class UserManager {
     private final ArrayList<User> users = new ArrayList<>();
     private final HashMap<String, User> userMap = new HashMap<>();
 
-    public boolean addUser(User user) {
-        if (user == null) {
-            System.out.println("Invalid user: record is null.");
-            return false;
-        }
-        if (isBlank(user.getUserId())) {
-            System.out.println("User ID cannot be empty.");
-            return false;
-        }
-        if (isBlank(user.getFullName())) {
-            System.out.println("User name cannot be empty.");
-            return false;
-        }
-        if (searchUser(user.getUserId()) != null) {
-            System.out.println("User ID already exists: " + user.getUserId());
-            return false;
-        }
+    public boolean addUser(User user) throws InvalidUserException {
+       if (user == null) {
+    throw new InvalidUserException("User record cannot be null.");
+}
+
+if (isBlank(user.getUserId())) {
+    throw new InvalidUserException("User ID cannot be empty.");
+}
+
+if (isBlank(user.getFullName())) {
+    throw new InvalidUserException("User name cannot be empty.");
+}
+
+if (searchUser(user.getUserId()) != null) {
+    throw new InvalidUserException(
+        "User ID already exists: " + user.getUserId()
+    );
+}
 
        users.add(user);
 
