@@ -84,7 +84,7 @@ public boolean borrowEquipment(
         return false;
     }
 
-    if (!equipment.getAvailable()) {
+   if (!equipment.isAvailableForStudents())  {
         System.out.println("Equipment is not available.");
         return false;
     }
@@ -96,14 +96,14 @@ for (BorrowRecord existing : records) {
 }
     BorrowRecord record = new BorrowRecord(
         user,
-        equipment.getEquipmentId(),
+       equipment.getId(),
         borrowDate,
         recordId
     );
 
     records.add(record);
 
-    equipment.setAvailable(false);
+    equipment.setAvailableForStudents(false);
 
     saveRecords();
 
@@ -130,8 +130,7 @@ public boolean returnEquipment(
             }
 
             record.markReturned(returnDate);
-            equipment.setAvailable(true);
-
+          equipment.setAvailableForStudents(true);
             saveRecords();
 
             System.out.println("Equipment returned successfully!");
