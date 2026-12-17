@@ -43,4 +43,21 @@ this.minimumThreshold = minimumThreshold;
     public boolean isLowStock() {
         return quantity <= minimumThreshold;
     }
+    @Override
+public void displayInfo() {
+    System.out.println("=== CONSUMABLE ===");
+
+    displayCommonInfo();
+
+    System.out.println("Quantity          : " + quantity);
+    System.out.println("Minimum Threshold : " + minimumThreshold);
+
+    if (isLowStock()) {
+        System.out.println("Stock Status      : LOW STOCK");
+    } else {
+        System.out.println("Stock Status      : Sufficient");
+    }
+
+    System.out.println();
+}
 }
