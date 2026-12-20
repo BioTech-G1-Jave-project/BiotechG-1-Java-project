@@ -1,1 +1,7 @@
-sn
+public enum EquipmentStatus {
+    AVAILABLE,
+    BORROWED,
+    UNDER_MAINTENANCE,
+    CALIBRATION_REQUIRED,
+    OUT_OF_SERVICE
+}
