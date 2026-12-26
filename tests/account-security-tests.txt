@@ -1,0 +1,58 @@
+PASS: forgot password link
+PASS: recovery form available
+PASS: foreign origin recovery denied
+PASS: cross-site recovery denied
+PASS: uniform response for ineligible accounts
+PASS: technician authenticated
+PASS: wrong identity, expired request and technician not queued
+PASS: valid request has same public response
+PASS: duplicate request coalesced
+PASS: faculty recovery request
+PASS: request does not disable existing credentials
+PASS: second student login
+PASS: faculty login
+PASS: student profile shows institutional details
+PASS: faculty profile and theme preferences
+PASS: profile requires current password
+PASS: profile change uses session identity
+PASS: profile cannot edit role, email or clearance
+PASS: student cannot reset through recovery queue
+PASS: verification required
+PASS: technician reauthentication required
+PASS: reset confirmation required
+PASS: remote technician reset denied
+PASS: expired or missing recovery denied
+PASS: data not served over HTTP
+PASS: security headers
+PASS: second server cannot open same state
+PASS: backup blocked while server running
+PASS: failed login rejected
+PASS: failed login rejected
+PASS: failed login rejected
+PASS: failed login rejected
+PASS: failed login rejected
+PASS: per-account login throttling
+PASS: unrelated account still signs in
+PASS: recovery request rate limit
+PASS: technician signs in after restart
+PASS: recovery requests and profile persist
+PASS: existing session before password reset
+PASS: verified technician recovery completed
+PASS: completed request removed
+PASS: reset revokes prior session
+PASS: old password rejected
+PASS: temporary password requires change
+PASS: temporary password gate blocks profile writes
+PASS: recovered account changes password
+PASS: recovered account signs in
+PASS: technician dismisses request
+PASS: dismissed request removed
+PASS: dismissal leaves credentials unchanged
+PASS: second borrower login
+PASS: simultaneous borrowers cannot double-book equipment
+PASS: recovery credentials not stored plaintext
+PASS: offline verified backup matches current state
+PASS: restored backup retains new credentials
+PASS: restored profile
+PASS: restored inventory status
+Passed: 57; Failed: 0
