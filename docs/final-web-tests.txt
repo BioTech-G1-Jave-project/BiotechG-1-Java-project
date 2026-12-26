@@ -1,0 +1,62 @@
+User added successfully: Lab technician
+PASS: anonymous landing is login
+PASS: registration accessible from login
+PASS: startup splash markup
+PASS: student self-registration
+PASS: duplicate pending ID rejected
+PASS: duplicate pending email rejected
+PASS: public technician registration forbidden
+PASS: mismatched confirmation rejected
+PASS: faculty self-registration
+PASS: pending applicant cannot sign in
+PASS: anonymous mutation denied
+PASS: wrong role denied
+PASS: wrong password denied
+PASS: technician login
+PASS: technician report restriction
+PASS: register S1
+PASS: register S2
+PASS: register F1
+PASS: technician register equipment
+PASS: temporary password gate S1
+PASS: gate prevents equipment access S1
+PASS: password change S1
+PASS: new password login S1
+PASS: temporary password gate S2
+PASS: gate prevents equipment access S2
+PASS: password change S2
+PASS: new password login S2
+PASS: temporary password gate F1
+PASS: gate prevents equipment access F1
+PASS: password change F1
+PASS: new password login F1
+PASS: student cannot view users
+PASS: student cannot view reports
+PASS: faculty reports available
+PASS: student catalogue read-only controls
+PASS: forged technician action denied
+PASS: invalid CSRF token denied
+PASS: borrow bound to session despite forged user
+PASS: personal loan visibility
+PASS: reservation
+PASS: personal reservation visibility
+PASS: cannot return another user loan
+PASS: technician processes return
+PASS: technician resets password
+PASS: password reset invalidates session
+PASS: deactivate account
+PASS: deactivation invalidates session
+PASS: inactive login denied
+PASS: logout
+PASS: logged out cannot access reports
+PASS: credentials survive restart
+PASS: inventory survives restart
+PASS: pending registrations survive restart
+PASS: technician approves student
+PASS: technician rejects faculty request
+PASS: approved account can sign in with original password
+PASS: student cannot approve requests
+PASS: rejected account cannot sign in
+PASS: student safety clearance remains separate
+PASS: registration password not stored in plaintext
+Passed: 60; Failed: 0
