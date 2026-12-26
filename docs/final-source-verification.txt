@@ -1,0 +1,5 @@
+Compared with the prior Laboratory_Management_Final_Updated.zip release:
+Modified Java sources: src/BackendState.java, src/AccountSetup.java, web/LabWeb.java.
+New Java sources: src/RecoveryRequest.java, src/StateLock.java, src/BackupState.java.
+Modified web assets: web/style.css, web/smoke_test.py. New suite: web/account_security_test.py.
+Existing Java inventory, loan, reservation, maintenance, user model and password hash implementations retained. Existing app.js and approved-design-preview.html unchanged. No production data or credentials included.
