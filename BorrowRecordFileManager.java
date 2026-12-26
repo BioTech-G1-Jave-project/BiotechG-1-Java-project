@@ -26,7 +26,7 @@ public class BorrowRecordFileManager {
     public static ArrayList<BorrowRecord> loadRecords(String fileName, UserManager userManager) {
         ArrayList<BorrowRecord> loaded = new ArrayList<>();
         File file = new File(fileName);
-        if (!file.exists()) {
+        if (!file.isFile()) {
             return loaded;
         }
 
