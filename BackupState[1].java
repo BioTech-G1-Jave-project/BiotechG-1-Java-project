@@ -7,7 +7,7 @@ public final class BackupState {
         Path dir=Path.of(args.length>1?args[1]:"backups");
         try(StateLock ignored=StateLock.acquire(source)){
             if(!Files.isRegularFile(source))throw new java.io.IOException("No saved data to back up.");
-            BackendState.load(source); // refuse to copy an invalid state as a verified backup
+            BackendState.load(source); 
             Files.createDirectories(dir);
             Path destination=dir.resolve("lab-state-"+Instant.now().toString().replace(':','-')+".dat");
             Files.copy(source,destination);
