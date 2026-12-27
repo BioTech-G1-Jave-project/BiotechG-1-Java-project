@@ -1,4 +1,5 @@
 public class Students extends User {
+    private static final long serialVersionUID = 1L;
     private String studentNumber;
     private int yearOfStudy;
     private boolean labSafetyCleared;
