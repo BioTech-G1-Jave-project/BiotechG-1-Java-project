@@ -1,0 +1,228 @@
+##### STEP 1: ADD SAMPLE DATA #####
+Test: Add EQ-0001
+Equipment added successfully.
+  Result: ADDED successfully.
+Test: Add EQ-0002
+Equipment added successfully.
+  Result: ADDED successfully.
+Test: Add EQ-0003
+Equipment added successfully.
+  Result: ADDED successfully.
+Test: Add EQ-0004
+Equipment added successfully.
+  Result: ADDED successfully.
+Test: Add EQ-0005
+Equipment added successfully.
+  Result: ADDED successfully.
+
+##### STEP 2: DISPLAY INVENTORY #####
+---------- REGISTERED EQUIPMENT (5) ----------
+=== EQUIPMENT ===
+ID                   : EQ-0001
+Name                 : Compound Microscope
+Category             : Imaging
+Description          : Binocular compound microscope for slides
+Location             : Building 01, Floor 01, Room 02
+Manufacturer         : Olympus
+Model                : CX23
+Purchase date        : 2022-03-15
+Status               : AVAILABLE
+Available to students: Yes
+Maintenance requirements:
+  1. Clean lenses and check light source
+     Interval         : every 180 days
+     Last maintenance : 2026-09-01
+     Next maintenance : 2027-02-28
+     Notes            : Use lens paper only
+
+=== EQUIPMENT ===
+ID                   : EQ-0002
+Name                 : Desktop Computer
+Category             : Computing
+Description          : Workstation for data analysis
+Location             : Building 02, Floor 01, Room 01
+Manufacturer         : Dell
+Model                : OptiPlex 7090
+Purchase date        : 2021-09-10
+Status               : AVAILABLE
+Available to students: Yes
+Maintenance requirements:
+  1. Install software updates and clean dust
+     Interval         : every 90 days
+     Last maintenance : 2026-10-15
+     Next maintenance : 2027-01-13
+     Notes            : Back up data first
+
+=== EQUIPMENT ===
+ID                   : EQ-0003
+Name                 : High-Speed Centrifuge
+Category             : Sample Preparation
+Description          : Benchtop centrifuge for small tubes
+Location             : Building 01, Floor 02, Room 03
+Manufacturer         : Eppendorf
+Model                : 5424
+Purchase date        : 2020-06-20
+Status               : CALIBRATION_REQUIRED
+Available to students: No
+Maintenance requirements:
+  1. Calibrate rotor speed
+     Interval         : every 365 days
+     Last maintenance : 2025-11-20
+     Next maintenance : 2026-11-20
+     Notes            : Calibration must be done by a technician
+  2. Inspect rotor for cracks
+     Interval         : every 90 days
+     Last maintenance : 2026-08-30
+     Next maintenance : 2026-11-28
+     Notes            : Stop using the rotor if any crack is found
+
+=== EQUIPMENT ===
+ID                   : EQ-0004
+Name                 : Laboratory Refrigerator
+Category             : Storage
+Description          : Refrigerator for reagents and samples
+Location             : Building 03, Floor 01, Room 04
+Manufacturer         : Thermo Fisher
+Model                : TSX
+Purchase date        : 2019-01-12
+Status               : AVAILABLE
+Available to students: No
+Maintenance requirements:
+  1. Check temperature and clean door seals
+     Interval         : every 30 days
+     Last maintenance : 2026-11-01
+     Next maintenance : 2026-12-01
+     Notes            : Keep between 2 and 8 degrees C
+
+=== EQUIPMENT ===
+ID                   : EQ-0005
+Name                 : Analytical Balance
+Category             : Measurement
+Description          : Precision balance, 0.1 mg resolution
+Location             : Building 01, Floor 01, Room 01
+Manufacturer         : Mettler Toledo
+Model                : ME204
+Purchase date        : 2023-02-08
+Status               : BORROWED
+Available to students: Yes
+Maintenance          : none registered
+
+---------- REGISTERED CONSUMABLES (3) ----------
+=== CONSUMABLE ===
+ID                   : CON-001
+Name                 : Nitrile Gloves
+Category             : Protective Equipment
+Description          : 
+Location             : Building 01, Floor 01, Room 01
+Quantity          : 500
+Minimum Threshold : 100
+Stock Status      : Sufficient
+
+=== CONSUMABLE ===
+ID                   : CON-002
+Name                 : Ethanol 70%
+Category             : Chemicals
+Description          : 
+Location             : Building 02, Floor 02, Room 02
+Quantity          : 12
+Minimum Threshold : 5
+Stock Status      : Sufficient
+
+=== CONSUMABLE ===
+ID                   : CON-003
+Name                 : Test Tubes 15 mL
+Category             : Glassware
+Description          : 
+Location             : Building 03, Floor 01, Room 02
+Quantity          : 200
+Minimum Threshold : 50
+Stock Status      : Sufficient
+
+##### STEP 3: VALIDATION TESTS #####
+Test: Duplicate ID (EQ-0001)
+  Result: REJECTED.
+  Reason: Equipment ID 'EQ-0001' already exists. Every equipment item needs a unique ID.
+Test: Blank name
+  Result: REJECTED.
+  Reason: Inventory item name cannot be empty.
+Test: Wrong ID format
+  Result: REJECTED.
+  Reason: Equipment ID 'EQUIP-7' has the wrong format. Use EQ- followed by 4 digits, for example EQ-0001.
+Test: Missing location
+  Result: REJECTED.
+  Reason: Inventory item location cannot be null.
+Test: Invalid building number (4)
+  Result: REJECTED.
+  Reason: Building number must be between 1 and 3.
+Test: Valid record EQ-0006
+Equipment added successfully.
+  Result: ADDED successfully.
+Equipment registered: 6
+
+##### STEP 4: SEARCH TESTS #####
+>>> Search by ID 'eq-0003' -> found
+=== EQUIPMENT ===
+ID                   : EQ-0003
+Name                 : High-Speed Centrifuge
+Category             : Sample Preparation
+Description          : Benchtop centrifuge for small tubes
+Location             : Building 01, Floor 02, Room 03
+Manufacturer         : Eppendorf
+Model                : 5424
+Purchase date        : 2020-06-20
+Status               : CALIBRATION_REQUIRED
+Available to students: No
+Maintenance requirements:
+  1. Calibrate rotor speed
+     Interval         : every 365 days
+     Last maintenance : 2025-11-20
+     Next maintenance : 2026-11-20
+     Notes            : Calibration must be done by a technician
+  2. Inspect rotor for cracks
+     Interval         : every 90 days
+     Last maintenance : 2026-08-30
+     Next maintenance : 2026-11-28
+     Notes            : Stop using the rotor if any crack is found
+
+>>> Search by name 'MICRO' (uppercase) -> 1 result(s)
+=== EQUIPMENT ===
+ID                   : EQ-0001
+Name                 : Compound Microscope
+Category             : Imaging
+Description          : Binocular compound microscope for slides
+Location             : Building 01, Floor 01, Room 02
+Manufacturer         : Olympus
+Model                : CX23
+Purchase date        : 2022-03-15
+Status               : AVAILABLE
+Available to students: Yes
+Maintenance requirements:
+  1. Clean lenses and check light source
+     Interval         : every 180 days
+     Last maintenance : 2026-09-01
+     Next maintenance : 2027-02-28
+     Notes            : Use lens paper only
+
+>>> Search by category 'imaging' (lowercase) -> 1 result(s)
+=== EQUIPMENT ===
+ID                   : EQ-0001
+Name                 : Compound Microscope
+Category             : Imaging
+Description          : Binocular compound microscope for slides
+Location             : Building 01, Floor 01, Room 02
+Manufacturer         : Olympus
+Model                : CX23
+Purchase date        : 2022-03-15
+Status               : AVAILABLE
+Available to students: Yes
+Maintenance requirements:
+  1. Clean lenses and check light source
+     Interval         : every 180 days
+     Last maintenance : 2026-09-01
+     Next maintenance : 2027-02-28
+     Notes            : Use lens paper only
+
+>>> Search by name 'laser' (no match) -> 0 result(s)
+    No equipment found.
+
+>>> Search by ID 'EQ-9999' -> not found
