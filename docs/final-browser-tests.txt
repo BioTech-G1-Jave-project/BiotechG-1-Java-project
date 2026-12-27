@@ -1,0 +1,2 @@
+JavaScript syntax validation: passed (node --check web/app.js).
+Native browser visual/interaction testing and Windows launcher testing: not performed for this release.
