@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 
 public class Equipment extends InventoryItem {
+    private static final long serialVersionUID = 1L;
     private String manufacturer;
     private String model;
     private String purchaseDate;
