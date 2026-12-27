@@ -12,7 +12,7 @@ public class StatusManager {
         return false;
     }
 
-    // When returned: Borrowed -> Available
+    
     public boolean markAsAvailable(Equipment eq) {
         if (eq.getStatus().equalsIgnoreCase(EquipmentStatus.BORROWED)) {
             eq.setStatus(EquipmentStatus.AVAILABLE);
