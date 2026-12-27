@@ -1,4 +1,5 @@
-public class MaintenanceRequirement {
+public class MaintenanceRequirement implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
     private String description;
     private int intervalDays;
     private String lastMaintenanceDate;
