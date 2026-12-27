@@ -1,7 +1,7 @@
 public class UserPermissions {
 
     public boolean canBorrow(User user) {
-        if (user == null) {
+        if (user == null) { 
             return false;
         }
 
