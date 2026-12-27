@@ -1,0 +1,23 @@
+# Local/private application state and backups
+/data/
+/backups/
+*.dat
+*.dat.lock
+*.tmp
+# Compiled Java and editor settings
+/build/
+/bin/
+*.class
+.classpath
+.project
+.settings/
+__pycache__/
+
+# Local archives, logs and secrets
+*.zip
+*.log
+.env
+.env.*
+*.jks
+*.p12
+*.key
