@@ -1,9 +1,9 @@
-package letsdo;
 
 import java.util.ArrayList;
 import java.io.*;
 
-public class EquipmentHistoryManager {
+public class EquipmentHistoryManager implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
 
     private ArrayList<EquipmentHistory> historyList =
             new ArrayList<>();
@@ -101,4 +101,3 @@ public class EquipmentHistoryManager {
     }
 
 }
-
