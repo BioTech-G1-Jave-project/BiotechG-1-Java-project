@@ -3,7 +3,8 @@ import java.io.*;
 import java.util.HashMap;
 
 
-public class UserManager {
+public class UserManager implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
     private final ArrayList<User> users = new ArrayList<>();
     private final HashMap<String, User> userMap = new HashMap<>();
 
@@ -219,8 +220,8 @@ public boolean updateUser(
     }
 
     try {
-    user.setFullName(newName);
     user.setEmail(newEmail);
+     user.setFullName(newName);
     user.setDepartment(newDepartment);
 
     System.out.println("User information updated successfully.");
@@ -232,4 +233,5 @@ public boolean updateUser(
 }
 
 
+}
 }
