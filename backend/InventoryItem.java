@@ -1,4 +1,5 @@
-public abstract class InventoryItem {
+public abstract class InventoryItem implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
     private final String id;
     private String name;
     private String category;
