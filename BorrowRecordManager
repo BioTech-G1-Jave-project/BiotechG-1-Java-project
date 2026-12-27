@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.io.*;
 import java.time.LocalDate;
 public class BorrowRecordManager implements java.io.Serializable {
-    private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L; 
     private final ArrayList<BorrowRecord> records=new ArrayList<>();
     private final StatusManager status=new StatusManager();
     public void addRecord(BorrowRecord record) {
