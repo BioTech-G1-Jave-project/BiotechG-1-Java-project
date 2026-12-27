@@ -1,0 +1,1 @@
+PASS: Previous release credentials, inventory and pending registrations retained; new recovery field initializes and persists.
