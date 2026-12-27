@@ -9,8 +9,8 @@ public class UserPermissions {
             return false;
         }
 
-        if (user instanceof Student) {
-            return true;
+        if (user instanceof Students) {
+            return ((Students) user).isLabSafetyCleared();
         } else if (user instanceof Faculty) {
             return true;
         } else {
