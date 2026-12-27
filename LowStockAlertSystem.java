@@ -12,7 +12,7 @@ public class LowStockAlertSystem {
 
         for (Consumable item : consumables) {
             if (item != null && item.isLowStock()) {
-                String message = "Warning: " + item.getItemName() + " stock is low.";
+                String message = "Warning: " + item.getName() + " stock is low.";
                 alerts.add(message);
             }
         }
