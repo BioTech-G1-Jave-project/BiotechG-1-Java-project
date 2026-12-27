@@ -1,6 +1,6 @@
 import java.nio.file.*;
 import java.time.*;
-/** Offline, non-overwriting backup. Treat the resulting file as confidential. */
+
 public final class BackupState {
     public static void main(String[] args)throws Exception{
         Path source=Path.of(args.length>0?args[0]:"data/lab-state.dat");
