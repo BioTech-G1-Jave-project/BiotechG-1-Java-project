@@ -1,0 +1,52 @@
+User added successfully: Abel
+User added successfully: Sara
+User added successfully: Tech
+User added successfully: No clearance
+PASS: Case insensitive user lookup
+PASS: Duplicate user rejected
+PASS: Safety clearance required
+PASS: Student cannot manage inventory
+PASS: Technician permission
+Equipment added successfully.
+PASS: Duplicate equipment rejected
+PASS: Invalid location rejected
+PASS: Blank equipment name rejected
+PASS: Equipment search
+PASS: Category search
+PASS: Add consumable
+Reason: Consumable ID already exists.
+PASS: Duplicate consumable rejected
+PASS: Low stock alert
+PASS: Uncleared student denied
+PASS: Available equipment cannot be reserved
+Equipment history added successfully.
+PASS: Borrow available equipment
+PASS: Borrow status
+PASS: Double borrowing denied
+PASS: FIFO reservation
+PASS: Duplicate reservation denied
+PASS: Wrong borrower cannot return
+PASS: Invalid return date denied
+Equipment history added successfully.
+PASS: Return equipment
+PASS: Student access flag preserved
+PASS: Reservation priority enforced
+Equipment history added successfully.
+PASS: First reservation can borrow
+PASS: Cancel reservation
+Equipment history added successfully.
+PASS: Second return
+PASS: Repeated return denied
+PASS: Unauthorized status change denied
+PASS: Invalid status denied
+PASS: Maintenance due date
+PASS: Maintenance blocks borrowing
+PASS: Maintenance completion
+PASS: Maintenance status restored
+PASS: User persistence
+PASS: Inventory metadata persistence
+PASS: Consumable persistence
+PASS: Borrow history persistence
+PASS: Maintenance persistence
+PASS: Equipment history persistence
+Passed: 41; Failed: 0
