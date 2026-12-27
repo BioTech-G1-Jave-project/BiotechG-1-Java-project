@@ -22,7 +22,8 @@ public class StatusManager {
         return false;
     }
 
-    // Technician changes status (Under Maintenance, Calibration Required, Out of Service)
+
+
     public boolean updateStatus(User actor, Equipment eq, String newStatus) {
         if (!actor.canManageInventory()) {
             System.out.println("Access denied: Only Lab Technicians can change status.");
