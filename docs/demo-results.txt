@@ -1,0 +1,46 @@
+User added successfully: Abel Kebede
+User added successfully: Bethelhem Tadesse
+User added successfully: Dawit Mekonnen
+User added successfully: Selamawit Girma
+User added successfully: Yonas Alemu
+User added successfully: Hanna Bekele
+User added successfully: Nahom Tesfaye
+User added successfully: Meron Wolde
+User added successfully: Dr. Kebede Haile
+User added successfully: Dr. Rahel Solomon
+User added successfully: Prof. Samuel Worku
+User added successfully: Dr. Tigist Abebe
+User added successfully: Biniyam Assefa
+User added successfully: Mekdes Lemma
+User added successfully: Elias Degu
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Equipment added successfully.
+Borrow: true
+Reservation: USR-02 / EQ-0001 / 2026-12-19
+EQ-0002 / Rotor inspection and calibration / In Progress / next due 2027-02-02
+Equipment count: 25
+Warning: Laboratory Gloves stock is low.
+Warning: Petri Dishes stock is low.
