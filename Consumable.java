@@ -1,4 +1,5 @@
 public class Consumable extends InventoryItem {
+    private static final long serialVersionUID = 1L;
     private int quantity;
     private int minimumThreshold;
 
