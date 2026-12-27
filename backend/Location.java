@@ -1,4 +1,5 @@
-public class Location {
+public class Location implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
     public static final int MAX_BUILDINGS = 3;
 
    private final int buildingNumber;
