@@ -57,15 +57,15 @@ public static ArrayList<Consumable> createSampleConsumables() {
     ArrayList<Consumable> list = new ArrayList<>();
 
     list.add(new Consumable(
-            "CON-0001", "Nitrile Gloves", "Protective Equipment",
+            "CON-001", "Nitrile Gloves", "Protective Equipment",
             new Location(1, 1, 1), 500, 100));
 
     list.add(new Consumable(
-            "CON-0002", "Ethanol 70%", "Chemicals",
+            "CON-002", "Ethanol 70%", "Chemicals",
             new Location(2, 2, 2), 12, 5));
 
     list.add(new Consumable(
-            "CON-0003", "Test Tubes 15 mL", "Glassware",
+            "CON-003", "Test Tubes 15 mL", "Glassware",
             new Location(3, 1, 2), 200, 50));
 
     return list;
