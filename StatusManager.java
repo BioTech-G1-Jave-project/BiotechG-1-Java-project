@@ -18,3 +18,4 @@ public class StatusManager implements java.io.Serializable {
         catch (IllegalArgumentException | NullPointerException e) { return false; }
     }
 }
+ 
