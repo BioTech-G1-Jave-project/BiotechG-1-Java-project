@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 
+
 public class SampleData {
     public static ArrayList<Equipment> createSampleEquipment() {
         ArrayList<Equipment> list = new ArrayList<Equipment>();
