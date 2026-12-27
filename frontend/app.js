@@ -1,0 +1,56 @@
+try{document.documentElement.dataset.theme=localStorage.getItem("sit-lab-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}
+
+document.querySelectorAll('[data-filter]').forEach(input => {
+  const table = input.closest('.panel').querySelector('tbody');
+  input.addEventListener('input', () => {
+    const query = input.value.trim().toLowerCase();
+    for (const row of table.rows) row.hidden = !row.textContent.toLowerCase().includes(query);
+  });
+});
+
+(()=>{const root=document.documentElement;const buttons=[...document.querySelectorAll('.theme-toggle')];function apply(theme,save){root.dataset.theme=theme;for(const b of buttons){const dark=theme==='dark';b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');b.title=dark?'Switch to light mode':'Switch to dark mode';b.querySelector('span').textContent=dark?'Light mode':'Dark mode'}if(save){try{localStorage.setItem('sit-lab-theme',theme)}catch(e){}}}for(const b of buttons)b.addEventListener('click',()=>apply(root.dataset.theme==='dark'?'light':'dark',true));apply(root.dataset.theme||'light',false)})();
+
+(() => {
+  const bar = document.querySelector('aside.top-navigation');
+  if (!bar) return;
+  let anchor = position(), queued = false;
+  function position() {
+    return Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
+  }
+  function reveal() { bar.classList.remove('nav-retracted'); }
+  function reset() {
+    anchor = position();
+    reveal();
+  }
+  function update() {
+    queued = false;
+    const y = position();
+    if (document.body.classList.contains('entry-mode') || y <= 8) {
+      anchor = y; reveal(); return;
+    }
+    // Track the extreme position since the last transition rather than
+    // restarting on each tiny direction change (trackpad jitter).
+    if (bar.classList.contains('nav-retracted')) {
+      anchor = Math.max(anchor, y);
+      if (anchor - y >= 6) { reveal(); anchor = y; }
+    } else {
+      anchor = Math.min(anchor, y);
+      if (y - anchor >= 18 && y > bar.offsetHeight && !bar.querySelector(':focus-visible')) {
+        bar.classList.add('nav-retracted'); anchor = y;
+      }
+    }
+  }
+  window.addEventListener('scroll', () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }, {passive: true});
+  window.addEventListener('hashchange', reset);
+  window.addEventListener('pageshow', reset);
+  bar.addEventListener('focusin', reset);
+  reset();
+})();
+
+const toggle=document.querySelector('#password-toggle');if(toggle){toggle.addEventListener('click',()=>{const p=document.querySelector('#login-password');const show=p.type==='password';p.type=show?'text':'password';toggle.textContent=show?'Hide':'Show';toggle.setAttribute('aria-pressed',String(show));});}
+const catalogue=document.querySelector('[data-catalogue]');if(catalogue){const search=catalogue.querySelector('#student-search'),category=catalogue.querySelector('#student-category'),status=catalogue.querySelector('#student-availability'),rows=[...catalogue.querySelectorAll('tbody tr')].filter(r=>!r.querySelector('.empty'));for(const c of [...new Set(rows.map(r=>r.cells[2].textContent))].sort())category.add(new Option(c,c));function filter(){let count=0;for(const row of rows){const match=[0,1,2].some(i=>row.cells[i].textContent.toLowerCase().includes(search.value.trim().toLowerCase()))&&(!category.value||row.cells[2].textContent===category.value)&&(!status.value||row.cells[6].textContent===status.value);row.hidden=!match;if(match)count++;}catalogue.querySelector('#student-results').textContent=`Showing ${count} of ${rows.length} equipment items`;catalogue.querySelector('#student-empty').hidden=count!==0||rows.length===0;}search.addEventListener('input',filter);category.addEventListener('change',filter);status.addEventListener('change',filter);catalogue.querySelector('#student-reset').addEventListener('click',()=>{search.value=category.value=status.value='';filter();search.focus();});filter();}
+
+(()=>{const splash=document.getElementById('sit-splash');if(!splash)return;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const nav=performance.getEntriesByType('navigation')[0];if(reduced||location.pathname!=='/'||location.search||document.referrer.startsWith(location.origin)&&nav?.type!=='reload'){splash.remove();return;}splash.hidden=false;document.body.setAttribute('aria-busy','true');const entry=document.querySelector('.entry');if(entry)entry.inert=true;setTimeout(()=>{splash.classList.add('leaving');setTimeout(()=>{splash.remove();document.body.removeAttribute('aria-busy');if(entry)entry.inert=false;},660)},3850);})();
+(()=>{const form=document.getElementById('registration-form');if(!form)return;const role=form.elements.role,year=form.elements.year;function update(){for(const el of [year,form.elements.studentNumber]){el.closest('label').hidden=role.value!=='Student';el.required=role.value==='Student';el.disabled=role.value!=='Student';}}role.addEventListener('change',update);update();for(const name of ['password','confirm']){form.elements[name].minLength=12;form.elements[name].maxLength=128;form.elements[name].autocomplete='new-password';}})();
