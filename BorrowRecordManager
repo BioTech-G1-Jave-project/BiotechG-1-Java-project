@@ -1,212 +1,34 @@
-import java.io.*;
 import java.util.ArrayList;
-
-public class BorrowRecordManager {
-
-    private final ArrayList<BorrowRecord> records = new ArrayList<>();
-
+import java.io.*;
+import java.time.LocalDate;
+public class BorrowRecordManager implements java.io.Serializable {
+    private static final long serialVersionUID = 1L; 
+    private final ArrayList<BorrowRecord> records=new ArrayList<>();
+    private final StatusManager status=new StatusManager();
     public void addRecord(BorrowRecord record) {
-        if (record == null) {
-            throw new IllegalArgumentException(
-                "Borrowing record cannot be null."
-            );
-        }
-
+        if(record==null || records.stream().anyMatch(r->r.getRecordId().equalsIgnoreCase(record.getRecordId()))) throw new IllegalArgumentException("Invalid or duplicate borrowing record");
         records.add(record);
-        System.out.println("Borrowing record added successfully.");
     }
-
-    public void viewRecords() {
-        if (records.isEmpty()) {
-            System.out.println("No borrowing records found.");
-            return;
-        }
-
-        for (BorrowRecord record : records) {
-            if (record != null) {
-                record.printRecord();
-                System.out.println("--------------------");
-            }
-        }
+    public ArrayList<BorrowRecord> getAllRecords(){return new ArrayList<>(records);}
+    public void viewRecords(){records.forEach(BorrowRecord::printRecord);}
+    public void saveRecords(){try(ObjectOutputStream out=new ObjectOutputStream(new FileOutputStream("borrowed_records.dat"))){out.writeObject(records);}catch(IOException e){throw new UncheckedIOException(e);}}
+    public void loadRecords(){if(!new File("borrowed_records.dat").exists())return;try(ObjectInputStream in=new ObjectInputStream(new FileInputStream("borrowed_records.dat"))){Object data=in.readObject(); if(!(data instanceof ArrayList<?> list))throw new IOException("Invalid records"); ArrayList<BorrowRecord> loaded=new ArrayList<>(); for(Object o:list){if(!(o instanceof BorrowRecord r))throw new IOException("Invalid record");loaded.add(r);}records.clear();records.addAll(loaded);}catch(IOException e){throw new UncheckedIOException(e);}catch(ClassNotFoundException e){throw new IllegalStateException(e);}}
+    public boolean borrowEquipment(User user,String equipmentId,InventoryManager inventory,String date,String recordId) throws EquipmentUnavailableException {
+        LocalDate.parse(date);
+        if(recordId==null || recordId.isBlank())throw new IllegalArgumentException("Record ID required");
+        Equipment eq=inventory.searchById(equipmentId);
+        if(!BorrowingEligibility.isEligible(user,eq))throw new EquipmentUnavailableException("User or equipment is not eligible for borrowing");
+        if(records.stream().anyMatch(r->r.getRecordId().equalsIgnoreCase(recordId)||(!r.isReturned()&&r.getEquipmentId().equalsIgnoreCase(eq.getId()))))return false;
+        BorrowRecord record=new BorrowRecord(user,eq.getId(),date,recordId);
+        if(!status.markAsBorrowed(eq))return false;
+        records.add(record);return true;
     }
-
-    public void saveRecords() {
-        try (ObjectOutputStream output =
-                new ObjectOutputStream(
-                    new FileOutputStream("borrowed_records.dat"))) {
-
-            output.writeObject(records);
-            System.out.println("Borrowing records saved successfully!");
-
-        } catch (IOException e) {
-            System.out.println("Error saving records: " + e.getMessage());
-        }
-    }
-
-    @SuppressWarnings("unchecked")
-    public void loadRecords() {
-        File file = new File("borrowed_records.dat");
-
-        if (!file.exists()) {
-            System.out.println("No saved borrowing records found.");
-            return;
-        }
-
-        try (ObjectInputStream input =
-                new ObjectInputStream(new FileInputStream(file))) {
-
-            Object savedObject = input.readObject();
-
-            if (!(savedObject instanceof ArrayList<?>)) {
-                System.out.println("Invalid borrowing records file.");
-                return;
-            }
-
-            ArrayList<?> savedList = (ArrayList<?>) savedObject;
-
-            records.clear();
-
-            for (Object item : savedList) {
-                if (item instanceof BorrowRecord) {
-                    records.add((BorrowRecord) item);
-                }
-            }
-
-            System.out.println("Borrowing records loaded successfully!");
-
-        } catch (IOException | ClassNotFoundException e) {
-            System.out.println("Error loading records: " + e.getMessage());
-        }
-    }
-
-    public boolean borrowEquipment(
-            User user,
-            String equipmentId,
-            InventoryManager inventoryManager,
-            String borrowDate,
-            String recordId) throws EquipmentUnavailableException {
-
-        if (user == null || !user.canBorrow()) {
-            System.out.println("User is not allowed to borrow equipment.");
-            return false;
-        }
-
-        if (inventoryManager == null) {
-            throw new IllegalArgumentException(
-                "Inventory manager cannot be null."
-            );
-        }
-
-        if (equipmentId == null || equipmentId.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                "Equipment ID cannot be empty."
-            );
-        }
-
-        if (borrowDate == null || borrowDate.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                "Borrow date cannot be empty."
-            );
-        }
-
-        if (recordId == null || recordId.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                "Borrowing record ID cannot be empty."
-            );
-        }
-
-        Equipment equipment = inventoryManager.searchById(equipmentId);
-
-        if (equipment == null) {
-            System.out.println("Equipment not found.");
-            return false;
-        }
-
-        if (!equipment.isAvailableForStudents()) {
-            throw new EquipmentUnavailableException(
-                "Equipment is currently unavailable: " + equipment.getName()
-            );
-        }
-
-        for (BorrowRecord existing : records) {
-            if (existing != null
-                    && existing.getRecordId() != null
-                    && existing.getRecordId().equalsIgnoreCase(recordId)) {
-
-                System.out.println("Borrowing record ID already exists.");
-                return false;
-            }
-        }
-
-        BorrowRecord record = new BorrowRecord(
-            user,
-            equipment.getId(),
-            borrowDate,
-            recordId
-        );
-
-        records.add(record);
-        equipment.setAvailableForStudents(false);
-
-        saveRecords();
-
-        System.out.println("Equipment borrowed successfully!");
-        return true;
-    }
-
-    public boolean returnEquipment(
-            String recordId,
-            InventoryManager inventoryManager,
-            String returnDate) {
-
-        if (recordId == null || recordId.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                "Borrowing record ID cannot be empty."
-            );
-        }
-
-        if (inventoryManager == null) {
-            throw new IllegalArgumentException(
-                "Inventory manager cannot be null."
-            );
-        }
-
-        if (returnDate == null || returnDate.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                "Return date cannot be empty."
-            );
-        }
-
-        for (BorrowRecord record : records) {
-
-            if (record != null
-                    && record.getRecordId() != null
-                    && record.getRecordId().equalsIgnoreCase(recordId)
-                    && !record.isReturned()) {
-
-                Equipment equipment =
-                    inventoryManager.searchById(record.getEquipmentId());
-
-                if (equipment == null) {
-                    System.out.println("Equipment not found.");
-                    return false;
-                }
-
-                record.markReturned(returnDate);
-                equipment.setAvailableForStudents(true);
-
-                saveRecords();
-
-                System.out.println("Equipment returned successfully!");
-                return true;
-            }
-        }
-
-        System.out.println("Active borrowing record not found.");
-        return false;
-    }
-
-    public ArrayList<BorrowRecord> getAllRecords() {
-        return new ArrayList<>(records);
+    public boolean returnEquipment(String recordId,InventoryManager inventory,String date){
+        LocalDate returned=LocalDate.parse(date);
+        for(BorrowRecord r:records)if(!r.isReturned()&&r.getRecordId().equalsIgnoreCase(recordId)){
+            if(returned.isBefore(LocalDate.parse(r.getBorrowDate())))throw new IllegalArgumentException("Return date precedes borrow date");
+            if(!status.markAsAvailable(inventory.searchById(r.getEquipmentId())))return false;
+            r.markReturned(date);return true;
+        }return false;
     }
 }

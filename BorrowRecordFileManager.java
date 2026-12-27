@@ -26,7 +26,7 @@ public class BorrowRecordFileManager {
     public static ArrayList<BorrowRecord> loadRecords(String fileName, UserManager userManager) {
         ArrayList<BorrowRecord> loaded = new ArrayList<>();
         File file = new File(fileName);
-        if (!file.isFile()) {
+        if (!file.exists()) {
             return loaded;
         }
 
@@ -65,3 +65,4 @@ public class BorrowRecordFileManager {
         return s == null ? "" : s.replace("|", "/");
     }
 }
+

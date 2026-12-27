@@ -14,7 +14,7 @@ public class Equipment extends InventoryItem {
                      Location location, boolean availableForStudents,
                      EquipmentStatus status) {
         super(id, name, category, description, location);
-      //This prevents equipment from being created without manufacturer information. 
+      
         if (manufacturer == null || manufacturer.trim().isEmpty()) {
     throw new IllegalArgumentException("Manufacturer cannot be empty.");
 }
