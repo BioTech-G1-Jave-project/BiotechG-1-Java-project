@@ -8,6 +8,19 @@ public class User implements Serializable {
     private String email;
     private String department;
     private boolean active;
+    private String passwordHash;
+    private boolean passwordChangeRequired;
+    private long credentialVersion;
+    public boolean hasPassword() { return passwordHash != null; }
+    public boolean verifyPassword(String password) { return PasswordHash.verify(password,passwordHash); }
+    public boolean mustChangePassword() { return passwordChangeRequired; }
+    public long getCredentialVersion() { return credentialVersion; }
+    public void setPassword(String password, boolean temporary) {
+        passwordHash = PasswordHash.create(password);
+        passwordChangeRequired = temporary;
+        credentialVersion++;
+    }
+
 
    public User(String userId, String fullName, String email,
             String department, boolean active) {
