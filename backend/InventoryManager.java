@@ -1,7 +1,8 @@
 import java.util.ArrayList;
 import java.util.HashMap;
 
-public class InventoryManager {
+public class InventoryManager implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
    private final ArrayList<Equipment> equipmentList = new ArrayList<>();
    private final ArrayList<Consumable> consumableList = new ArrayList<>();
    private final HashMap<String, Equipment> equipmentMap = new HashMap<>();
