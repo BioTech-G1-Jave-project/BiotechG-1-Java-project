@@ -53,4 +53,70 @@ const toggle=document.querySelector('#password-toggle');if(toggle){toggle.addEve
 const catalogue=document.querySelector('[data-catalogue]');if(catalogue){const search=catalogue.querySelector('#student-search'),category=catalogue.querySelector('#student-category'),status=catalogue.querySelector('#student-availability'),rows=[...catalogue.querySelectorAll('tbody tr')].filter(r=>!r.querySelector('.empty'));for(const c of [...new Set(rows.map(r=>r.cells[2].textContent))].sort())category.add(new Option(c,c));function filter(){let count=0;for(const row of rows){const match=[0,1,2].some(i=>row.cells[i].textContent.toLowerCase().includes(search.value.trim().toLowerCase()))&&(!category.value||row.cells[2].textContent===category.value)&&(!status.value||row.cells[6].textContent===status.value);row.hidden=!match;if(match)count++;}catalogue.querySelector('#student-results').textContent=`Showing ${count} of ${rows.length} equipment items`;catalogue.querySelector('#student-empty').hidden=count!==0||rows.length===0;}search.addEventListener('input',filter);category.addEventListener('change',filter);status.addEventListener('change',filter);catalogue.querySelector('#student-reset').addEventListener('click',()=>{search.value=category.value=status.value='';filter();search.focus();});filter();}
 
 (()=>{const splash=document.getElementById('sit-splash');if(!splash)return;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const nav=performance.getEntriesByType('navigation')[0];if(reduced||location.pathname!=='/'||location.search||document.referrer.startsWith(location.origin)&&nav?.type!=='reload'){splash.remove();return;}splash.hidden=false;document.body.setAttribute('aria-busy','true');const entry=document.querySelector('.entry');if(entry)entry.inert=true;setTimeout(()=>{splash.classList.add('leaving');setTimeout(()=>{splash.remove();document.body.removeAttribute('aria-busy');if(entry)entry.inert=false;},660)},3850);})();
-(()=>{const form=document.getElementById('registration-form');if(!form)return;const role=form.elements.role,year=form.elements.year;function update(){for(const el of [year,form.elements.studentNumber]){el.closest('label').hidden=role.value!=='Student';el.required=role.value==='Student';el.disabled=role.value!=='Student';}}role.addEventListener('change',update);update();for(const name of ['password','confirm']){form.elements[name].minLength=12;form.elements[name].maxLength=128;form.elements[name].autocomplete='new-password';}})();
+// Single protected institutional ID input for student self-registration.
+function bindStudentRegistrationId(form) {
+  const role = form.elements.role, id = form.elements.id;
+  const label = form.querySelector('#registration-id-label');
+  const prefix = 'SIT-ST-20', format = 'SIT-ST-20[0-9]{2}-[0-9]{5}';
+  const student = () => role.value.toLowerCase() === 'student';
+  let previousRole = '', lastValid = '';
+  function setValue(value, caret = value.length) {
+    id.value = value; lastValid = value;
+    if (document.activeElement === id) id.setSelectionRange(caret, caret);
+  }
+  function update() {
+    const current = role.value;
+    if (current !== previousRole && (student() || previousRole.toLowerCase() === 'student')) setValue('');
+    previousRole = current;
+    label.textContent = student() ? 'Institutional Student ID' : 'Username';
+    id.placeholder = student() ? 'Enter your institutional ID' : 'Enter your username';
+    id.maxLength = student() ? 17 : 80;
+    if (student()) { id.pattern = format; id.title = 'Use SIT-ST-20XX-XXXXX, e.g. SIT-ST-2030-00071'; }
+    else { id.removeAttribute('pattern'); id.removeAttribute('title'); }
+    if (student() && document.activeElement === id && !id.value) setValue(prefix);
+  }
+  function clampSelection() {
+    if (!student()) return;
+    if (id.selectionStart < prefix.length) id.setSelectionRange(prefix.length, Math.max(prefix.length, id.selectionEnd));
+  }
+  id.addEventListener('focus', () => {
+    if (!student()) return;
+    if (!id.value.startsWith(prefix)) setValue(prefix);
+    else { lastValid = id.value; id.setSelectionRange(id.value.length, id.value.length); }
+  });
+  id.addEventListener('click', clampSelection);
+  id.addEventListener('keydown', e => {
+    if (!student()) return;
+    clampSelection();
+    if ((e.key === 'Backspace' && id.selectionStart === prefix.length && id.selectionEnd === prefix.length) || (e.key === 'ArrowLeft' && id.selectionStart === prefix.length && id.selectionEnd === prefix.length)) e.preventDefault();
+    if (e.key === 'Home' && !e.shiftKey) { e.preventDefault(); id.setSelectionRange(prefix.length, prefix.length); }
+  });
+  id.addEventListener('beforeinput', e => {
+    if (!student()) return;
+    clampSelection();
+    if (e.inputType.startsWith('delete') && id.selectionStart === prefix.length && id.selectionEnd === prefix.length && e.inputType.includes('Backward')) e.preventDefault();
+    if (e.data && e.inputType.startsWith('insert') && /[^0-9-]/.test(e.data)) e.preventDefault();
+  });
+  id.addEventListener('paste', e => {
+    if (!student()) return;
+    e.preventDefault(); clampSelection();
+    let incoming = e.clipboardData.getData('text').trim();
+    if (incoming.startsWith(prefix)) { setValue(prefix + incoming.slice(prefix.length).replace(/[^0-9-]/g, '').slice(0, 8)); return; }
+    incoming = incoming.replace(/[^0-9-]/g, '');
+    const start = id.selectionStart, end = id.selectionEnd;
+    const next = (id.value.slice(0, start) + incoming + id.value.slice(end)).slice(0, 17);
+    setValue(next, Math.min(start + incoming.length, next.length));
+  });
+  id.addEventListener('input', () => {
+    if (!student()) return;
+    if (!id.value.startsWith(prefix)) { setValue(lastValid.startsWith(prefix) ? lastValid : prefix); return; }
+    const cursor = id.selectionStart;
+    const clean = prefix + id.value.slice(prefix.length).replace(/[^0-9-]/g, '').slice(0, 8);
+    if (clean !== id.value) setValue(clean, Math.min(clean.length, Math.max(prefix.length, cursor)));
+    else lastValid = clean;
+  });
+  role.addEventListener('change', update);
+  update();
+  return update;
+}
+(()=>{const form=document.getElementById('registration-form');if(!form)return;bindStudentRegistrationId(form);const role=form.elements.role,year=form.elements.year;function update(){const student=role.value==='Student';year.closest('label').hidden=!student;year.required=student;year.disabled=!student;}role.addEventListener('change',update);update();for(const name of ['password','confirm']){form.elements[name].minLength=12;form.elements[name].maxLength=128;form.elements[name].autocomplete='new-password';}})();
