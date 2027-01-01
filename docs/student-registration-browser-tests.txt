@@ -1,0 +1,15 @@
+Browser interaction checks: Chromium with fetched Java HTML and injected actual app.js. Native loopback navigation blocked by environment; HTTP integration tested separately.
+PASS: student label and empty field before focus
+PASS: one ID field, no separate student number
+PASS: prefix appears at focus and caret follows
+PASS: prefix protected against backspace
+PASS: letters rejected, digits and hyphen accepted
+PASS: valid full ID
+PASS: select-all deletion protects prefix
+PASS: incomplete ID rejected
+PASS: faculty unaffected by student prefix; year hidden
+PASS: faculty username accepts letters
+PASS: department label retained
+PASS: form submits correct ID without student number
+PASS: no browser JavaScript errors
+PASS: Offline design preview uses same student ID interaction
